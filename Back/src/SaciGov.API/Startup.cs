@@ -7,11 +7,13 @@ using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.HttpsPolicy;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using Microsoft.OpenApi.Models;
+using SaciGov.API.Data;
 
 namespace SaciGov.API
 {
@@ -19,15 +21,17 @@ namespace SaciGov.API
     {
         public Startup(IConfiguration configuration)
         {
-            Configuration = configuration;
-        }
+            Configuration = configuration; // Configuration é uma injeção dentro do Program.cs
+        } // Ou seja, o configuration está acessando o appsettings.json
 
         public IConfiguration Configuration { get; }
 
         /* This method gets called by the runtime. Use this method to add services to the container. */
         public void ConfigureServices(IServiceCollection services)
         {
-
+            services.AddDbContext<DataContext>( // Estamos passando pelo services o DataContext
+                context => context.UseSqlite(Configuration.GetConnectionString("Default")) // String de conexão do SQLite 
+            );
             services.AddControllers();
             services.AddSwaggerGen(c =>
             {
