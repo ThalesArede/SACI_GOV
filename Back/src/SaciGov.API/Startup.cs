@@ -33,6 +33,7 @@ namespace SaciGov.API
                 context => context.UseSqlite(Configuration.GetConnectionString("Default")) // String de conexão do SQLite 
             );
             services.AddControllers();
+            services.AddCors(); // Erro blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource
             services.AddSwaggerGen(c =>
             {
                 c.SwaggerDoc("v1", new OpenApiInfo { Title = "SaciGov.API", Version = "v1" });
@@ -54,6 +55,10 @@ namespace SaciGov.API
             app.UseRouting();
 
             app.UseAuthorization();
+
+            app.UseCors(x => x.AllowAnyHeader()
+                              .AllowAnyMethod()
+                              .AllowAnyOrigin());
 
             app.UseEndpoints(endpoints =>
             {

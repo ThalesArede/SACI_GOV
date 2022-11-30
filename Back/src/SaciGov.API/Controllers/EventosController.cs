@@ -11,11 +11,11 @@ namespace SaciGov.API.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
-public class EventoController : ControllerBase // : signfica estar herdando
+public class EventosController : ControllerBase // : signfica estar herdando
 {  
     private readonly DataContext _context;
 
-    public EventoController(DataContext context)
+    public EventosController(DataContext context)
     {
             _context = context;
     }
