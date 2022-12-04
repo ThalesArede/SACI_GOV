@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "D6SCyPLNbfDmwAmKt7tycOUV9XKxYFXRngp8+hFv0/yTh0cQ95ODgh1xPXgplucZ5JIZoIE0tYVIr2ZxF3wdeg==",
+  "dgSpecHash": "3i8wSa2Ki8VZpxagkeUfvQr4fpN20geFJ+kKXkmmalTgQv3iH7+uhp6cCIqvNCbDmmlJ3emPwe5iUJMCIXEktg==",
   "success": true,
-  "projectFilePath": "C:\\VSCode_Pojects\\SaciGov\\Back\\src\\SaciGov.API\\SaciGov.API.csproj",
+  "projectFilePath": "C:\\VSCode_Pojects\\SaciGov\\back\\src\\SaciGov.API\\SaciGov.API.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\thale\\.nuget\\packages\\humanizer.core\\2.8.26\\humanizer.core.2.8.26.nupkg.sha512",
     "C:\\Users\\thale\\.nuget\\packages\\microsoft.data.sqlite.core\\6.0.11\\microsoft.data.sqlite.core.6.0.11.nupkg.sha512",

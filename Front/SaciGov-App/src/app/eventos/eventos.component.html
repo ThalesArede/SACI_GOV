@@ -1,7 +1,70 @@
-<h1>Eventos do Components</h1>
-
-<div *ngFor="let evento of eventos">   <!--Vai multiplicar a vid 3x para exibir o conteúdo que adicionamos-->
-  <p><b>Tema: </b>{{evento.tema}}</p>   <!--O <b>Deixa a palavra escrita ao meio em negrito</b>-->
-  <p><b>Local: </b>{{evento.local}}</p>
-  <hr> <!--Adiciona separadores de linhas-->
+<h2>Eventos</h2>
+<hr>
+<div class="form-inline">
+  <div class="form-group mb-2">
+    <label class="mr-2">Filtro de busca:</label> <!-- Alterar filtro de busca para "Número de registro" em adaptão -->
+    <input
+    type="text"
+    class="form-control mr-2"
+    placeholder="Realizar consulta"
+    [(ngModel)]="filtroLista"
+    >
+  </div>
 </div>
+
+<!-- <h3>Filtro: {{filtroLista}}</h3> -->
+
+<table class="table table-striped">
+  <thead class="thead-dark">
+    <tr>
+      <!-- Botão criado para ocultar e mostrar imagens que aparecem no laudo -->
+      <!-- Quando clicar no botão alterar imagem (mostrar) ele chama a função alterarImagem no eventos.components.ts -->
+      <th>
+        <button type="button" class="btn btn-outline-light btn-sm"
+        (click)="alterarImagem()">
+          {{!exibirImagem ? 'Exibir' : 'Ocultar'}}
+        </button>
+      </th>
+      <th># Código</th>
+      <th>Tema</th>
+      <th>Local</th>
+      <th>Data</th>
+      <th>Qtd de pessoas</th>
+      <th>Lote</th>
+      <th>Opções</th>
+    </tr>
+  </thead>
+  <tbody *ngIf="eventos && eventos.length">
+    <tr *ngFor="let evento of eventosFiltrados"> <!-- ng é uma Diretiva Estrutural usando Binding e Interpolações -->
+      <td>
+        <!-- Para redimencionar o tamanho das imagens exibidas eventos/component.html --> <!-- abaixo temos properties Bindings -->
+        <img [collapse]="!exibirImagem"
+             [isAnimated]="true"
+          src="/assets/{{evento.imagemURL}}"
+          [style.width.px]="larguraImagem"
+          [style.margin.px]="margemImagem"
+          > <!-- foi usado para redimencionar o tamanho das imagens que aparecem no eventos/laudo -->
+        <!-- Abaixo temos interpolações -->
+        </td>
+      <td>{{evento.eventoID}}</td>
+      <td>{{evento.tema}}</td>
+      <td>{{evento.local}}</td>
+      <td>{{evento.dataEvento}}</td>
+      <td>{{evento.qtdPessoas}}</td>
+      <td>{{evento.lote}}</td>
+      <td> <!-- Os dois botoões disponibilizados abaixo de opções -->
+        <button type="button" class="btn btn-primary btn-sm mr-2">Editar</button> <!-- mr-2 significa o espaço entro os botões -->
+        <button type="button" class="btn btn-danger btn-sm">Excluir</button>
+      </td>
+    </tr>
+  </tbody>
+  <tfoot *ngIf="!eventos.length">
+    <tr>
+      <td colspan="8" class="text-center"> <!-- Centraliza na aba Eventos do projeto a mensagem nenhum evento encontrado -->
+      <h4>Nenhum laudo encontrado</h4>
+    </td>
+    </tr>
+  </tfoot>
+</table>
+
+<!-- {{eventos | json}}  É USADO PARA DESCOBRIR OS NOMES DADOS PARA AS PROPRIEDADES DA CLASSE EVENTOS-->
