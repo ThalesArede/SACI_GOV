@@ -15,7 +15,7 @@ namespace SaciGov.API
         {
             CreateHostBuilder(args).Build().Run();
         }
-
+        
         //O método estático CreateWebHostBuilder configura e cria o Host, retornando uma referência ao Host.
         /*Configura o Kestrel como o servidor da web.
         Define a raiz do conteúdo como Directory.GetCurrentDirectory.
@@ -27,6 +27,7 @@ namespace SaciGov.API
         - Argumentos da linha de comando.
         Ativa o log
         Integra a execução do Kestrel com o IIS*/
+
         public static IHostBuilder CreateHostBuilder(string[] args) =>
             Host.CreateDefaultBuilder(args)
                 .ConfigureWebHostDefaults(webBuilder =>

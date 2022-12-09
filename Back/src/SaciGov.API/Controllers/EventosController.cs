@@ -4,8 +4,9 @@ using System.Collections.Generic;
 using System.Linq;
 using Microsoft.Extensions.Logging;
 using Microsoft.AspNetCore.Mvc;
-using SaciGov.API.Models; // Ao contrário do curso realizado, o programa não roda sem o using SaciGov.API.Models;
-using SaciGov.API.Data;
+using SaciGov.Domain; // Ao contrário do curso realizado, o programa não roda sem o using SaciGov.API.Models;
+using SaciGov.Persistence;
+using SaciGov.Persistence.Contextos;
 
 namespace SaciGov.API.Controllers;
 
@@ -13,9 +14,9 @@ namespace SaciGov.API.Controllers;
 [Route("api/[controller]")]
 public class EventosController : ControllerBase // : signfica estar herdando
 {  
-    private readonly DataContext _context;
+    private readonly SaciGovContext _context;
 
-    public EventosController(DataContext context)
+    public EventosController(SaciGovContext context)
     {
             _context = context;
     }
@@ -32,7 +33,7 @@ public class EventosController : ControllerBase // : signfica estar herdando
     public Evento GetById(int id)
     {
         return _context.Eventos.FirstOrDefault(
-            evento => evento.EventoID == id
+            evento => evento.Id == id
         );
     }
 

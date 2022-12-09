@@ -1,0 +1,40 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SaciGov.Application", "SaciGov.Application\SaciGov.Application.csproj", "{43A52EB9-C90E-4EAD-AD10-9DB6EE0394FE}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SaciGov.Domain", "SaciGov.Domain\SaciGov.Domain.csproj", "{03D10C38-1A8C-43D3-8EBF-4B8FB98E871E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SaciGov.API", "SaciGov.API\SaciGov.API.csproj", "{B6ABDBD4-A05B-4567-9B5A-9857FFC8EDFB}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SaciGov.Persistence", "SaciGov.Persistence\SaciGov.Persistence.csproj", "{29DF293B-08B0-464D-8A38-7FE04267D594}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{43A52EB9-C90E-4EAD-AD10-9DB6EE0394FE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{43A52EB9-C90E-4EAD-AD10-9DB6EE0394FE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{43A52EB9-C90E-4EAD-AD10-9DB6EE0394FE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{43A52EB9-C90E-4EAD-AD10-9DB6EE0394FE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{03D10C38-1A8C-43D3-8EBF-4B8FB98E871E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{03D10C38-1A8C-43D3-8EBF-4B8FB98E871E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{03D10C38-1A8C-43D3-8EBF-4B8FB98E871E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{03D10C38-1A8C-43D3-8EBF-4B8FB98E871E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B6ABDBD4-A05B-4567-9B5A-9857FFC8EDFB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B6ABDBD4-A05B-4567-9B5A-9857FFC8EDFB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B6ABDBD4-A05B-4567-9B5A-9857FFC8EDFB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B6ABDBD4-A05B-4567-9B5A-9857FFC8EDFB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{29DF293B-08B0-464D-8A38-7FE04267D594}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{29DF293B-08B0-464D-8A38-7FE04267D594}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{29DF293B-08B0-464D-8A38-7FE04267D594}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{29DF293B-08B0-464D-8A38-7FE04267D594}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

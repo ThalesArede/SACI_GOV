@@ -1,0 +1,16 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using SaciGov.Domain;
+
+namespace SaciGov.Persistence.Contratos
+{
+    public interface IEventoPersist // Onde criamos todas as chamadas da persistencia
+    {
+        // Task de Eventos
+        Task<Evento[]> GetAllEventosByTemaAsync(string tema, bool includePalestrantes = false);
+        Task<Evento[]> GetAllEventosAsync(bool includePalestrantes = false); // Trazer todos os eventos
+        Task<Evento> GetEventoByIdAsync(int EventoId, bool includePalestrantes = false); // Get evento pois queremos que retorne apenas um
+    }
+}

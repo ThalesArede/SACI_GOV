@@ -5,7 +5,7 @@
       "Humanizer.Core/2.8.26": {
         "type": "package",
         "compile": {
-          "lib/netstandard2.0/_._": {
+          "lib/netstandard2.0/Humanizer.dll": {
             "related": ".xml"
           }
         },
@@ -649,6 +649,45 @@
         },
         "build": {
           "buildTransitive/netcoreapp3.1/_._": {}
+        }
+      },
+      "SaciGov.Application/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v6.0",
+        "dependencies": {
+          "SaciGov.Domain": "1.0.0",
+          "SaciGov.Persistence": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/SaciGov.Application.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/SaciGov.Application.dll": {}
+        }
+      },
+      "SaciGov.Domain/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v6.0",
+        "compile": {
+          "bin/placeholder/SaciGov.Domain.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/SaciGov.Domain.dll": {}
+        }
+      },
+      "SaciGov.Persistence/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v6.0",
+        "dependencies": {
+          "Microsoft.EntityFrameworkCore": "6.0.11",
+          "Microsoft.EntityFrameworkCore.Tools": "6.0.11",
+          "SaciGov.Domain": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/SaciGov.Persistence.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/SaciGov.Persistence.dll": {}
         }
       }
     }
@@ -1461,6 +1500,21 @@
         "system.text.json.nuspec",
         "useSharedDesignerContext.txt"
       ]
+    },
+    "SaciGov.Application/1.0.0": {
+      "type": "project",
+      "path": "../SaciGov.Application/SaciGov.Application.csproj",
+      "msbuildProject": "../SaciGov.Application/SaciGov.Application.csproj"
+    },
+    "SaciGov.Domain/1.0.0": {
+      "type": "project",
+      "path": "../SaciGov.Domain/SaciGov.Domain.csproj",
+      "msbuildProject": "../SaciGov.Domain/SaciGov.Domain.csproj"
+    },
+    "SaciGov.Persistence/1.0.0": {
+      "type": "project",
+      "path": "../SaciGov.Persistence/SaciGov.Persistence.csproj",
+      "msbuildProject": "../SaciGov.Persistence/SaciGov.Persistence.csproj"
     }
   },
   "projectFileDependencyGroups": {
@@ -1469,6 +1523,7 @@
       "Microsoft.EntityFrameworkCore.Design >= 6.0.11",
       "Microsoft.EntityFrameworkCore.Sqlite >= 6.0.11",
       "Microsoft.EntityFrameworkCore.Tools >= 6.0.11",
+      "SaciGov.Application >= 1.0.0",
       "Swashbuckle.AspNetCore >= 6.2.3"
     ]
   },
@@ -1504,7 +1559,11 @@
       "frameworks": {
         "net6.0": {
           "targetAlias": "net6.0",
-          "projectReferences": {}
+          "projectReferences": {
+            "C:\\VSCode_Pojects\\SaciGov\\back\\src\\SaciGov.Application\\SaciGov.Application.csproj": {
+              "projectPath": "C:\\VSCode_Pojects\\SaciGov\\back\\src\\SaciGov.Application\\SaciGov.Application.csproj"
+            }
+          }
         }
       },
       "warningProperties": {
