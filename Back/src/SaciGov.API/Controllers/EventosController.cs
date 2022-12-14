@@ -4,9 +4,10 @@ using System.Collections.Generic;
 using System.Linq;
 using Microsoft.Extensions.Logging;
 using Microsoft.AspNetCore.Mvc;
-using SaciGov.Domain; // Ao contrário do curso realizado, o programa não roda sem o using SaciGov.API.Models;
+using SaciGov.Domain;
 using SaciGov.Persistence;
 using SaciGov.Persistence.Contextos;
+using SaciGov.Application.Contratos;
 
 namespace SaciGov.API.Controllers;
 
@@ -14,44 +15,115 @@ namespace SaciGov.API.Controllers;
 [Route("api/[controller]")]
 public class EventosController : ControllerBase // : signfica estar herdando
 {  
-    private readonly SaciGovContext _context;
+    private readonly IEventoService _eventoService;
 
-    public EventosController(SaciGovContext context)
+    public EventosController(IEventoService eventoService)
     {
-            _context = context;
+        _eventoService = eventoService;
     }
 
     [HttpGet] //Chaves de requisição para chamar no Postman
 
-    public IEnumerable<Evento> Get()
+    public async Task<IActionResult> Get() // IAction nos permite retornar o status code do HTTP
     {
-        return _context.Eventos; 
+        try
+        {
+            var eventos = await _eventoService.GetAllEventosAsync(true);;
+            if (eventos == null) return NotFound("Nenhum evento encontrado.");
+
+            return Ok(eventos);
+        }
+        catch (Exception ex)
+        {
+            return this.StatusCode(StatusCodes.Status500InternalServerError,
+            $"Erro ao tentar recuperar eventos. Erro: {ex.Message}");
+        }
     }
 
-    [HttpGet("{id}")] //Chaves de requisição com outra rota
+    [HttpGet("{id}")] //Chaves de requisição com outra rota - Rota para ID
 
-    public Evento GetById(int id)
+    public async Task<IActionResult> GetById(int id)
     {
-        return _context.Eventos.FirstOrDefault(
-            evento => evento.Id == id
-        );
+        try
+        {
+            var evento = await _eventoService.GetEventoByIdAsync(id, true);;
+            if (evento == null) return NotFound("Evento por Id não encontrado."); //Mensagem de erro ao procurar ID não existente
+
+            return Ok(evento);
+        }
+        catch (Exception ex)
+        {
+            return this.StatusCode(StatusCodes.Status500InternalServerError,
+            $"Erro ao tentar recuperar eventos. Erro: {ex.Message}");
+        }
+    }
+
+    [HttpGet("{tema}/tema")] //Chaves de requisição com outra rota - Rota para Tema
+
+    public async Task<IActionResult> GetByTema(string tema)
+    {
+        try
+        {
+            var evento = await _eventoService.GetAllEventosByTemaAsync(tema, true);
+            if (evento == null) return NotFound("Eventos por tema não encontrados.");
+
+            return Ok(evento);
+        }
+        catch (Exception ex)
+        {
+            return this.StatusCode(StatusCodes.Status500InternalServerError,
+            $"Erro ao tentar recuperar eventos. Erro: {ex.Message}");
+        }
     }
 
     [HttpPost]
-    public string Post()
+    public async Task<IActionResult> Post(Evento model)
     {
-        return "Exemplo de Post";
+        try
+        {
+            var evento = await _eventoService.AddEventos(model);
+            if (evento == null) return BadRequest("Erro ao tentar adicionar evento.");
+
+            return Ok(evento);
+        }
+        catch (Exception ex)
+        {
+            return this.StatusCode(StatusCodes.Status500InternalServerError,
+            $"Erro ao tentar adicionar eventos. Erro: {ex.Message}");
+        }
     }
 
     [HttpPut("{id}")]
-    public string Put(int id)
+    public async Task<IActionResult> Put(int id, Evento model)
     {
-        return $"Exemplo de Put com id = {id}";
+        try
+        {
+            var evento = await _eventoService.UpdateEvento(id, model);
+            if (evento == null) return BadRequest("Erro ao tentar adicionar evento.");
+
+            return Ok(evento);
+        }
+        catch (Exception ex)
+        {
+            return this.StatusCode(StatusCodes.Status500InternalServerError,
+            $"Erro ao tentar atualizar eventos. Erro: {ex.Message}");
+        }
     }
 
     [HttpDelete("{id}")]
-    public string Delete(int id)
+    public async Task<IActionResult> Delete(int id)
     {
-        return $"Exemplo de Delete com id = {id}";
+        try
+        {
+            if(await _eventoService.DeleteEvento(id))
+                return Ok("Deletado");  
+            else 
+                return BadRequest("Evento não deletado");
+        }
+        catch (Exception ex)
+        {
+            return this.StatusCode(StatusCodes.Status500InternalServerError,
+            $"Erro ao tentar deletar eventos. Erro: {ex.Message}");
+        }
     }
 }

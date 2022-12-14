@@ -9,17 +9,17 @@ namespace SaciGov.Application
     {
         private readonly IGeralPersist _geralPersist;
         private readonly IEventoPersist _eventoPersist;
-
         public EventoService(IGeralPersist geralPersist, IEventoPersist eventoPersist)
-        {
-            _eventoPersist = eventoPersist;
-            _geralPersist = geralPersist;     
-        }
+            {
+                _geralPersist = geralPersist;     
+                _eventoPersist = eventoPersist;
+            }
         public async Task<Evento> AddEventos(Evento model)
         {
             try
             {
                 _geralPersist.Add<Evento>(model);
+
                 if(await _geralPersist.SaveChangeAsync())
                 {
                     return await _eventoPersist.GetEventoByIdAsync(model.Id, false);
@@ -50,7 +50,6 @@ namespace SaciGov.Application
             }
             catch (Exception ex)
             {
-                
                 throw new Exception(ex.Message); // Lançando mensagem de erro;
             }
         }
@@ -65,9 +64,8 @@ namespace SaciGov.Application
                 _geralPersist.Delete<Evento>(evento);
                 return await _geralPersist.SaveChangeAsync();
             }
-            catch (Exception ex)
+            catch (Exception ex) // As exceções fornecem uma maneira de transferir o controle de uma parte de um programa para outra
             {
-                
                 throw new Exception(ex.Message); // Lançando mensagem de erro;
             }
         }
@@ -81,21 +79,40 @@ namespace SaciGov.Application
                 
                 return eventos;
             }
-            catch (System.Exception)
+            catch (Exception ex)
             {
-                
-                throw;
+                throw new Exception(ex.Message);
             }
         }
 
-        public Task<Evento[]> GetAllEventosByTemaAsync(string tema, bool includePalestrantes = false)
+        public async Task<Evento[]> GetAllEventosByTemaAsync(string tema, bool includePalestrantes = false)
         {
-            throw new NotImplementedException();
+            try
+            {
+                var eventos = await _eventoPersist.GetAllEventosByTemaAsync(tema, includePalestrantes);
+                if (eventos == null) return null;
+                
+                return eventos;
+            }
+            catch (Exception ex)
+            {   
+                throw new Exception(ex.Message);
+            }        
         }
 
-        public Task<Evento> GetEventoByIdAsync(int EventoId, bool includePalestrantes = false)
+        public async Task<Evento> GetEventoByIdAsync(int eventoId, bool includePalestrantes = false)
         {
-            throw new NotImplementedException();
+            try
+            {
+                var eventos = await _eventoPersist.GetEventoByIdAsync(eventoId, includePalestrantes);
+                if (eventos == null) return null;
+                
+                return eventos;
+            }
+            catch (Exception ex) // As exceções fornecem uma maneira de transferir o controle de uma parte de um programa para outra
+            {  
+                throw new Exception(ex.Message); // A manipulação de exceção C# é construída sobre quatro palavras-chave: try, catch, finalmente e throw.
+            }
         }
     }
 }

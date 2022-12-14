@@ -6,9 +6,9 @@ namespace SaciGov.Domain
     dem ir aos vários eventos */
 
     {  
-        public int PalestratnteId { get; set; }
+        public int PalestranteId { get; set; }
         public Palestrante Palestrante { get; set; }
         public int EventoId { get; set; }
-        public Evento Evento { get; set; } // Talvez troque my por Eventos
+        public Evento? Evento { get; set; } // Talvez troque my por Eventos
     }
 }

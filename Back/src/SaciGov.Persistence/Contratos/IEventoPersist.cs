@@ -11,6 +11,6 @@ namespace SaciGov.Persistence.Contratos
         // Task de Eventos
         Task<Evento[]> GetAllEventosByTemaAsync(string tema, bool includePalestrantes = false);
         Task<Evento[]> GetAllEventosAsync(bool includePalestrantes = false); // Trazer todos os eventos
-        Task<Evento> GetEventoByIdAsync(int EventoId, bool includePalestrantes = false); // Get evento pois queremos que retorne apenas um
+        Task<Evento> GetEventoByIdAsync(int eventoId, bool includePalestrantes = false); // Get evento pois queremos que retorne apenas um
     }
 }

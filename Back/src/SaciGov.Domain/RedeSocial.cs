@@ -7,8 +7,8 @@ namespace SaciGov.Domain
         public string Nome { get; set; }
         public string URL { get; set; }
         public int? EventoId { get; set; }
-        public Evento Evento { get; set; }
+        public Evento? Evento { get; set; } // Tive que declarar Evento como nulo, swagger não estava permitindo
         public int? PalestranteId { get; set; }
-        public Palestrante Palestrante { get; set; } 
+        public Palestrante? Palestrante { get; set; } // Tive que declarar Palestrante como nulo, swagger não estava permitindo
     }
 }

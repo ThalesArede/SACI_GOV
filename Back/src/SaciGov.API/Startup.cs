@@ -6,7 +6,11 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.OpenApi.Models;
+using SaciGov.Application;
+using SaciGov.Application.Contratos;
+using SaciGov.Persistence;
 using SaciGov.Persistence.Contextos;
+using SaciGov.Persistence.Contratos;
 
 namespace SaciGov.API
 {
@@ -15,7 +19,7 @@ namespace SaciGov.API
         public Startup(IConfiguration configuration)
         {
             Configuration = configuration; // Configuration é uma injeção dentro do Program.cs
-        } // Ou seja, o configuration está acessando o appsettings.json
+        }                                  // Ou seja, o configuration está acessando o appsettings.json
 
         public IConfiguration Configuration { get; }
 
@@ -25,7 +29,17 @@ namespace SaciGov.API
             services.AddDbContext<SaciGovContext>( // Estamos passando pelo services o DataContext
                 context => context.UseSqlite(Configuration.GetConnectionString("Default")) // String de conexão do SQLite 
             );
-            services.AddControllers();
+
+            services.AddControllers()
+                    .AddNewtonsoftJson(x => x.SerializerSettings.ReferenceLoopHandling = 
+                        Newtonsoft.Json.ReferenceLoopHandling.Ignore
+                    ); // Ignorar os loopings apontados no Swagger
+
+
+            services.AddScoped<IEventoService, EventoService>();
+            services.AddScoped<IGeralPersist, GeralPersist>();
+            services.AddScoped<IEventoPersist, EventoPersist>();
+
             services.AddCors(); // Erro blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource
             services.AddSwaggerGen(c =>
             {

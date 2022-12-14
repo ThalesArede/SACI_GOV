@@ -59,3 +59,7 @@ C:\VSCode_Pojects\SaciGov\back\src\SaciGov.API\bin\Debug\net6.0\SaciGov.Persiste
 C:\VSCode_Pojects\SaciGov\back\src\SaciGov.API\bin\Debug\net6.0\SaciGov.Application.pdb
 C:\VSCode_Pojects\SaciGov\back\src\SaciGov.API\bin\Debug\net6.0\SaciGov.Domain.pdb
 C:\VSCode_Pojects\SaciGov\back\src\SaciGov.API\bin\Debug\net6.0\SaciGov.Persistence.pdb
+C:\VSCode_Pojects\SaciGov\Back\src\SaciGov.API\bin\Debug\net6.0\Microsoft.AspNetCore.JsonPatch.dll
+C:\VSCode_Pojects\SaciGov\Back\src\SaciGov.API\bin\Debug\net6.0\Microsoft.AspNetCore.Mvc.NewtonsoftJson.dll
+C:\VSCode_Pojects\SaciGov\Back\src\SaciGov.API\bin\Debug\net6.0\Newtonsoft.Json.dll
+C:\VSCode_Pojects\SaciGov\Back\src\SaciGov.API\bin\Debug\net6.0\Newtonsoft.Json.Bson.dll

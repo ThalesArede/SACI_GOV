@@ -44,5 +44,10 @@ namespace SaciGov.Persistence
         {
             return (await _context.SaveChangesAsync()) > 0;
         }
+
+        public Task<bool> SaveChangesAsync()
+        {
+            throw new NotImplementedException();
+        }
     }
 }

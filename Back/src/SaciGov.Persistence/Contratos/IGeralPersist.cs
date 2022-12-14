@@ -15,5 +15,6 @@ namespace SaciGov.Persistence.Contratos
         void Delete<T>(T entity) where T: class;
         void DeleteRange<T>(T[] entity) where T: class; // Para deletar vários de uma vez
         Task<bool> SaveChangeAsync();
+        Task<bool> SaveChangesAsync();
     }
 }
