@@ -1,0 +1,26 @@
+import { HttpClient } from '@angular/common/http';
+import { Injectable } from '@angular/core';
+import { Observable } from 'rxjs';
+import { Evento } from '../models/Evento';
+
+// Decorator Injectable
+@Injectable(
+  // { providedIn: 'root'} Injetado no app.module.st e não aqui
+)
+export class EventoService {
+
+  baseURL = 'https://localhost:7251/api/eventos';
+  constructor(private http: HttpClient) { } // Injetamos o HTTP
+
+  public getEventos(): Observable<Evento[]> {
+    return this.http.get<Evento[]>(this.baseURL);
+  }
+
+  public getEventosByTema(tema: string): Observable<Evento[]> {
+    return this.http.get<Evento[]>(`${this.baseURL}/${tema}/tema`);
+  }
+
+  public getEventoById(id: number): Observable<Evento> {
+    return this.http.get<Evento>(`${this.baseURL}/${id}`);
+  }
+}

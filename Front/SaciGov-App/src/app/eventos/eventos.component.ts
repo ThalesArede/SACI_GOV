@@ -1,60 +1,91 @@
-import { HttpClient } from '@angular/common/http';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, TemplateRef } from '@angular/core';
+import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
+import { ToastrService } from 'ngx-toastr';
+import { NgxSpinnerService } from 'ngx-spinner';
+import { EventoService } from '../services/evento.service';
+import { Evento } from '../models/Evento';
 
 @Component({
   selector: 'app-eventos',
   templateUrl: './eventos.component.html',
   styleUrls: ['./eventos.component.scss']
+  // providers: [EventoService]
 })
 export class EventosComponent implements OnInit {
 
   // Para usar esta propriedade criada, dentro do nosso HTML <p>{{evento.Tema}}</p>
   // -- Isso irá mostrar a palavra Angular na index do projeto
 
-  public eventos: any = []; // Alocamos um espaço de memória e demos um array ao eventos
-  public eventosFiltrados: any = [];
-  larguraImagem: number = 140;
-  margemImagem: number = 2;
-  exibirImagem: boolean = true; // Faz parte dos atributos do botão para mostrar imagens no laudo
+  modalRef?: BsModalRef;
+  public eventos: Evento[] = []; // Alocamos um espaço de memória e demos um array ao eventos
+  public eventosFiltrados: Evento[] = [];
 
-  private _filtroLista: string = '';
+  public larguraImagem = 140;
+  public margemImagem = 2;
+  public exibirImagem = true; // Faz parte dos atributos do botão para mostrar imagens no laudo
+  private filtroListado = '';
 
   public get filtroLista(): string{
-    return this._filtroLista;
+    return this.filtroListado;
   }
 
   /* Atribuimos value para a variável filtroLista */
   public set filtroLista(value: string) {
-    this._filtroLista = value;
+    this.filtroListado = value;
     this.eventosFiltrados = this.filtroLista ? this.filtrarEventos(this.filtroLista) : this.eventos;
   }
   /* Se temos valor no filtroLista, pegaremos e jogaremos dentro do filtrarEventos */
 
-  filtrarEventos(filtrarPor:string) : any { /* Função pra filtrar todos os nossos eventos */
+  public filtrarEventos(filtrarPor:string): Evento[] { /* Função pra filtrar todos os nossos eventos */
     filtrarPor = filtrarPor.toLowerCase();
     return this.eventos.filter(
     (evento: any) => evento.tema.toLocaleLowerCase().indexOf(filtrarPor) !== -1 ||
     evento.local.toLocaleLowerCase().indexOf(filtrarPor) !== -1
-    )
+    );
   }
 
-  constructor(private http: HttpClient) { }
+  constructor(
+    private eventoService: EventoService,
+    private modalService: BsModalService,
+    private toastr: ToastrService,
+    private spinner: NgxSpinnerService
+    ) { }
 
-  ngOnInit(): void { // Diretivas nos permitem manipular o HTML, método que vai ser chamado antes de inicializar a aplicação
-    this.getEventos(); // Chamamos o getEventos e atribuimos para o this.eventos (abaixo) [Dentro dos colchetes]
+  public ngOnInit(): void { // Diretivas nos permitem manipular o HTML, método que vai ser chamado antes de inicializar a aplicação
+    this.spinner.show();
+    this.getEventos();
   }
 
-  alterarImagem() {
+  // Chamamos o getEventos e atribuimos para o this.eventos (abaixo) [Dentro dos colchetes]
+  public alterarImagem(): void {
     this.exibirImagem =  !this.exibirImagem;
   }
 
   public getEventos(): void {
-    this.http.get('https://localhost:7251/api/eventos').subscribe(
-      response => {
-        this.eventos = response;
-        this.eventosFiltrados = this.eventos;
-      },
-      error => console.log(error)
-    );
+    this.eventoService.getEventos().subscribe({
+        next: (eventos: Evento[]) => {
+          this.eventos = eventos;
+          this.eventosFiltrados = this.eventos;
+        },
+        error: (error: any) => {
+          this.spinner.hide();
+          this.toastr.error('Erro ao Carregar os Eventos', 'Erro!');
+        },
+        complete: () => this.spinner.hide()
+    });
+  }
+
+  openModal(template: TemplateRef<any>): void {
+    this.modalRef = this.modalService.show(template, {class: 'modal-sm'});
+  }
+  // Escolhemos o que aparece na caixa de confirm, delete/ N delete
+  confirm(): void {
+    this.modalRef?.hide();
+    this.toastr.success('Laudo deletado com sucesso', 'Deletado!');
+  }
+
+  decline(): void {
+    this.modalRef?.hide();
+    this.toastr.success('Laudo não deletado', 'Salvo!');
   }
 }

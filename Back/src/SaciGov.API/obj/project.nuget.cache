@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "2RS2OgHhKo0PkqXhs4MbWax092kkfqFmyikoIY50t14VtYVYryEB39NHpRdfj8JOGeMRuejNdqkQ+GI88oy3KA==",
+  "dgSpecHash": "tuTmTFNY2PB/TkaGIknsz9oLl5zdxMgcQ1vicWI0nlHhITgmvpRlSvnOILXPpNcIG4V9a9k/3N2c72vCwlJgng==",
   "success": true,
-  "projectFilePath": "C:\\VSCode_Pojects\\SaciGov\\Back\\src\\SaciGov.API\\SaciGov.API.csproj",
+  "projectFilePath": "C:\\VSCode_Pojects\\SaciGov\\back\\src\\SaciGov.API\\SaciGov.API.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\thale\\.nuget\\packages\\humanizer.core\\2.8.26\\humanizer.core.2.8.26.nupkg.sha512",
     "C:\\Users\\thale\\.nuget\\packages\\microsoft.aspnetcore.jsonpatch\\6.0.12\\microsoft.aspnetcore.jsonpatch.6.0.12.nupkg.sha512",
