@@ -1,13 +1,8 @@
 using System;
 using System.Threading.Tasks;
-using System.Collections.Generic;
-using System.Linq;
-using Microsoft.Extensions.Logging;
 using Microsoft.AspNetCore.Mvc;
-using SaciGov.Domain;
-using SaciGov.Persistence;
-using SaciGov.Persistence.Contextos;
 using SaciGov.Application.Contratos;
+using SaciGov.Application.Dtos;
 
 namespace SaciGov.API.Controllers;
 
@@ -29,8 +24,10 @@ public class EventosController : ControllerBase // : signfica estar herdando
         try
         {
             var eventos = await _eventoService.GetAllEventosAsync(true);;
-            if (eventos == null) return NotFound("Nenhum evento encontrado.");
+            if (eventos == null) return NoContent();
 
+            // Usado para ocultar as informações da API para quem estiver consumindo
+            
             return Ok(eventos);
         }
         catch (Exception ex)
@@ -47,7 +44,7 @@ public class EventosController : ControllerBase // : signfica estar herdando
         try
         {
             var evento = await _eventoService.GetEventoByIdAsync(id, true);;
-            if (evento == null) return NotFound("Evento por Id não encontrado."); //Mensagem de erro ao procurar ID não existente
+            if (evento == null) return NoContent(); //Mensagem de erro ao procurar ID não existente
 
             return Ok(evento);
         }
@@ -65,7 +62,7 @@ public class EventosController : ControllerBase // : signfica estar herdando
         try
         {
             var evento = await _eventoService.GetAllEventosByTemaAsync(tema, true);
-            if (evento == null) return NotFound("Eventos por tema não encontrados.");
+            if (evento == null) return NoContent();
 
             return Ok(evento);
         }
@@ -77,12 +74,12 @@ public class EventosController : ControllerBase // : signfica estar herdando
     }
 
     [HttpPost]
-    public async Task<IActionResult> Post(Evento model)
+    public async Task<IActionResult> Post(EventoDto model)
     {
         try
         {
             var evento = await _eventoService.AddEventos(model);
-            if (evento == null) return BadRequest("Erro ao tentar adicionar evento.");
+            if (evento == null) return NoContent();
 
             return Ok(evento);
         }
@@ -94,12 +91,12 @@ public class EventosController : ControllerBase // : signfica estar herdando
     }
 
     [HttpPut("{id}")]
-    public async Task<IActionResult> Put(int id, Evento model)
+    public async Task<IActionResult> Put(int id, EventoDto model)
     {
         try
         {
             var evento = await _eventoService.UpdateEvento(id, model);
-            if (evento == null) return BadRequest("Erro ao tentar adicionar evento.");
+            if (evento == null) return NoContent();
 
             return Ok(evento);
         }
@@ -115,15 +112,17 @@ public class EventosController : ControllerBase // : signfica estar herdando
     {
         try
         {
-            if(await _eventoService.DeleteEvento(id))
-                return Ok("Deletado");  
-            else 
-                return BadRequest("Evento não deletado");
+            var evento = await _eventoService.GetEventoByIdAsync(id, true);
+            if (evento == null) return NoContent(); //Mensagem de erro ao procurar ID não existente
+
+            return await _eventoService.DeleteEvento(id) ?
+                Ok("Deletado") :
+                throw new Exception("Algo deu errado!");
         }
         catch (Exception ex)
         {
             return this.StatusCode(StatusCodes.Status500InternalServerError,
-            $"Erro ao tentar deletar eventos. Erro: {ex.Message}");
+                $"Erro ao tentar deletar eventos. Erro: {ex.Message}");
         }
     }
 }

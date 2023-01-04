@@ -11,6 +11,7 @@ using SaciGov.Application.Contratos;
 using SaciGov.Persistence;
 using SaciGov.Persistence.Contextos;
 using SaciGov.Persistence.Contratos;
+using AutoMapper;
 
 namespace SaciGov.API
 {
@@ -35,6 +36,7 @@ namespace SaciGov.API
                         Newtonsoft.Json.ReferenceLoopHandling.Ignore
                     ); // Ignorar os loopings apontados no Swagger
 
+            services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies()); // Injeta no services a capacidade de trabalhar com o automapper
 
             services.AddScoped<IEventoService, EventoService>();
             services.AddScoped<IGeralPersist, GeralPersist>();

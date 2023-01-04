@@ -13,8 +13,7 @@ namespace SaciGov.Domain
         public int EventoId { get; set; }
         public Evento? Evento { get; set; }
 
-        /* Tive que declarar evento 
-        como possivelmente nulo (?) pois o Swagger estava exigindo que 
-        preenchessemos eventos para dar um Update*/ 
+        /* Tive que declarar evento como possivelmente nulo (?) pois o 
+        Swagger estava exigindo que preenchessemos eventos para dar um Update*/ 
     }
 }

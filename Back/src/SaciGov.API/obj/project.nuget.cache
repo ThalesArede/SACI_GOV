@@ -1,9 +1,11 @@
 {
   "version": 2,
-  "dgSpecHash": "tuTmTFNY2PB/TkaGIknsz9oLl5zdxMgcQ1vicWI0nlHhITgmvpRlSvnOILXPpNcIG4V9a9k/3N2c72vCwlJgng==",
+  "dgSpecHash": "VMdA3xKRU557HZ4cxByql41zKruiEu0wP5YYsD0jcps6oc5wG8QEGGuAA87llU5POVa6aglukILP32YUFikGfg==",
   "success": true,
-  "projectFilePath": "C:\\VSCode_Pojects\\SaciGov\\back\\src\\SaciGov.API\\SaciGov.API.csproj",
+  "projectFilePath": "C:\\VSCode_Pojects\\SaciGov\\Back\\src\\SaciGov.API\\SaciGov.API.csproj",
   "expectedPackageFiles": [
+    "C:\\Users\\thale\\.nuget\\packages\\automapper\\12.0.0\\automapper.12.0.0.nupkg.sha512",
+    "C:\\Users\\thale\\.nuget\\packages\\automapper.extensions.microsoft.dependencyinjection\\12.0.0\\automapper.extensions.microsoft.dependencyinjection.12.0.0.nupkg.sha512",
     "C:\\Users\\thale\\.nuget\\packages\\humanizer.core\\2.8.26\\humanizer.core.2.8.26.nupkg.sha512",
     "C:\\Users\\thale\\.nuget\\packages\\microsoft.aspnetcore.jsonpatch\\6.0.12\\microsoft.aspnetcore.jsonpatch.6.0.12.nupkg.sha512",
     "C:\\Users\\thale\\.nuget\\packages\\microsoft.aspnetcore.mvc.newtonsoftjson\\6.0.12\\microsoft.aspnetcore.mvc.newtonsoftjson.6.0.12.nupkg.sha512",
