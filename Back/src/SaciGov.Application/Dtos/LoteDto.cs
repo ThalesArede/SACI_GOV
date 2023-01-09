@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 namespace SaciGov.Application.Dtos
 {
     public class LoteDto
-    {
+    {    
         public int Id { get; set; }
         public string Nome { get; set; }
         public decimal Preco { get; set; }
@@ -15,9 +15,5 @@ namespace SaciGov.Application.Dtos
         public int Quantidade { get; set; }
         public int EventoId { get; set; }
         public EventoDto Evento { get; set; }
-
-        /* Tive que declarar evento 
-        como possivelmente nulo (?) pois o Swagger estava exigindo que 
-        preenchessemos eventos para dar um Update*/
     }
 }

@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 namespace SaciGov.Application.Dtos
 {
     public class PalestranteDto
-    {
+    {   
         public int Id { get; set; } // ID de registro e autorização
         public string Nome { get; set; } // Nome completo
         public string MiniCurriculo { get; set; } // Informações do consultor

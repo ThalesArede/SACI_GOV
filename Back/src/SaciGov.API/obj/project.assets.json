@@ -1821,11 +1821,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\VSCode_Pojects\\SaciGov\\Back\\src\\SaciGov.API\\SaciGov.API.csproj",
+      "projectUniqueName": "C:\\VSCode_Pojects\\SaciGov\\back\\src\\SaciGov.API\\SaciGov.API.csproj",
       "projectName": "SaciGov.API",
-      "projectPath": "C:\\VSCode_Pojects\\SaciGov\\Back\\src\\SaciGov.API\\SaciGov.API.csproj",
+      "projectPath": "C:\\VSCode_Pojects\\SaciGov\\back\\src\\SaciGov.API\\SaciGov.API.csproj",
       "packagesPath": "C:\\Users\\thale\\.nuget\\packages\\",
-      "outputPath": "C:\\VSCode_Pojects\\SaciGov\\Back\\src\\SaciGov.API\\obj\\",
+      "outputPath": "C:\\VSCode_Pojects\\SaciGov\\back\\src\\SaciGov.API\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -1847,8 +1847,8 @@
         "net6.0": {
           "targetAlias": "net6.0",
           "projectReferences": {
-            "C:\\VSCode_Pojects\\SaciGov\\Back\\src\\SaciGov.Application\\SaciGov.Application.csproj": {
-              "projectPath": "C:\\VSCode_Pojects\\SaciGov\\Back\\src\\SaciGov.Application\\SaciGov.Application.csproj"
+            "C:\\VSCode_Pojects\\SaciGov\\back\\src\\SaciGov.Application\\SaciGov.Application.csproj": {
+              "projectPath": "C:\\VSCode_Pojects\\SaciGov\\back\\src\\SaciGov.Application\\SaciGov.Application.csproj"
             }
           }
         }

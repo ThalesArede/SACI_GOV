@@ -9,8 +9,8 @@ namespace SaciGov.Application.Dtos
         public string Local { get; set; }
         public string DataEvento {get; set; }
         
-        [Required (ErrorMessage ="O campo {0} é obrigatório.")] // - Exibe a mensagem que o campo TEMA é obrigatório para darmos um PUT no Swagger -
-        [StringLength(60, MinimumLength =3, ErrorMessage ="Intervalo permitido de 3 a 60 caracteres")]
+        [Required (ErrorMessage = "O campo {0} é obrigatório."), // - Exibe a mensagem que o campo TEMA é obrigatório para darmos um PUT no Swagger -
+         StringLength(60, MinimumLength =3, ErrorMessage = "Intervalo permitido de 3 a 60 caracteres.")]
         public string Tema { get; set; }
 
         [Display(Name = "Quantidade de pessoas")]
@@ -23,7 +23,7 @@ namespace SaciGov.Application.Dtos
         public string ImagemURL {get; set; }
 
         [Required(ErrorMessage ="O campo {0} é orbigatório.")]
-        [Phone(ErrorMessage ="O campo {0} possui número inválido")]
+        [Phone(ErrorMessage = "O campo {0} possui número inválido")]
         public string Telefone { get; set; }
         
         [Display(Name = "e-mail")]
@@ -33,6 +33,6 @@ namespace SaciGov.Application.Dtos
         
         public IEnumerable<LoteDto> Lotes { get; set; }
         public IEnumerable<RedeSocialDto> RedesSociais { get; set; }
-        public IEnumerable<PalestranteDto> ?Palestrantes { get; set; }
+        public IEnumerable<PalestranteDto> Palestrantes { get; set; }
     }
 }

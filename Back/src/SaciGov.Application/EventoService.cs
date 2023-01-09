@@ -7,7 +7,7 @@ using SaciGov.Application.Dtos;
 using AutoMapper;
 
 namespace SaciGov.Application
-{
+{   
     public class EventoService : IEventoService
     {
         private readonly IGeralPersist _geralPersist;

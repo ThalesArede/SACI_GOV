@@ -44,56 +44,56 @@
   </thead>
   <tbody *ngIf="eventos && eventos.length">
     <tr *ngFor="let evento of eventosFiltrados" (click)="detalheEvento(evento.id)"
-          style="cursor: pointer;"> <!-- ng é uma Diretiva Estrutural usando Binding e Interpolações -->
-      <td class="d-none d-md-table-cell">
+    style="cursor: pointer;"> <!-- ng é uma Diretiva Estrutural usando Binding e Interpolações -->
+    <td class="d-none d-md-table-cell">
 
-        <!-- Para redimencionar o tamanho das imagens exibidas eventos/component.html --> <!-- abaixo temos properties Bindings -->
-        <img [collapse]="!exibirImagem"
-        [isAnimated]="true"
-        src="/assets/{{evento.imagemURL}}"
-        [style.width.px]="larguraImagem"
-        [style.margin.px]="margemImagem">
-        <!-- foi usado para redimencionar o tamanho das imagens que aparecem no eventos/laudo -->
+      <!-- Para redimencionar o tamanho das imagens exibidas eventos/component.html --> <!-- abaixo temos properties Bindings -->
+      <img [collapse]="!exibirImagem"
+      [isAnimated]="true"
+      src="/assets/{{evento.imagemURL}}"
+      [style.width.px]="larguraImagem"
+      [style.margin.px]="margemImagem">
+      <!-- foi usado para redimencionar o tamanho das imagens que aparecem no eventos/laudo -->
 
-        <!-- Abaixo temos interpolações -->
-      </td>
-      <td>{{evento.id}}</td>
-      <td>{{evento.tema}}</td>
-      <td class="d-none d-md-table-cell">{{evento.local}}</td>
-      <td>{{evento.dataEvento | DateFormatPipe}}</td>
-      <td class="d-none d-md-table-cell">{{evento.qtdPessoas}}</td>
-      <td class="d-none d-md-table-cell">{{evento.lotes[0].nome}}</td>
-      <td>
+      <!-- Abaixo temos interpolações -->
+    </td>
+    <td>{{evento.id}}</td>
+    <td>{{evento.tema}}</td>
+    <td class="d-none d-md-table-cell">{{evento.local}}</td>
+    <td>{{evento.dataEvento | DateFormatPipe}}</td>
+    <td class="d-none d-md-table-cell">{{evento.qtdPessoas}}</td>
+    <td class="d-none d-md-table-cell">{{evento.lotes[0]?.nome | uppercase}}</td>
+    <td>
 
-        <!-- Os três botões disponibilizados abaixo de eventos > opções -->
-        <button type="button" class="btn btn-primary btn-sm mr-2" tooltip="Visualizar">
-          <i class="fa-solid fa-eye"></i> <!-- botão de editar em eventos -->
-        </button> <!-- mr-2 significa o espaço entre os botões -->
-        <button type="button" class="btn btn-warning btn-sm mr-2" tooltip="Imprimir">
-          <i class="fa-solid fa-print"></i> <!-- botão de imprimir laudos-->
-        </button>
-        <button type="button" class="btn btn-danger btn-sm" tooltip="Excluir" (click)="openModal(template)">
-          <i class="fa-solid fa-trash"></i> <!-- botão de excluir em eventos -->
-        </button>
-      </td>
-    </tr>
-  </tbody>
-  <tfoot *ngIf="!eventos.length">
-    <tr>
-      <td colspan="8" class="text-center"> <!-- Centraliza na aba Eventos do projeto a mensagem nenhum evento encontrado -->
-        <h4>Nenhum laudo encontrado</h4>
-      </td>
-    </tr>
-  </tfoot>
-  </table>
+      <!-- Os três botões disponibilizados abaixo de eventos > opções -->
+      <button type="button" class="btn btn-primary btn-sm mr-2" tooltip="Visualizar">
+        <i class="fa-solid fa-eye"></i> <!-- botão de visualizar em eventos -->
+      </button> <!-- mr-2 significa o espaço entre os botões -->
+      <button type="button" class="btn btn-warning btn-sm mr-2" tooltip="Imprimir">
+        <i class="fa-solid fa-print"></i> <!-- botão de imprimir laudos-->
+      </button>
+      <button type="button" class="btn btn-danger btn-sm" tooltip="Excluir" (click)="openModal($event, template, evento.id)">
+        <i class="fa-solid fa-trash"></i> <!-- botão de excluir em eventos -->
+      </button>
+    </td>
+  </tr>
+</tbody>
+<tfoot *ngIf="!eventos.length">
+  <tr>
+    <td colspan="8" class="text-center"> <!-- Centraliza na aba Eventos do projeto a mensagem nenhum evento encontrado -->
+      <h4>Nenhum laudo encontrado</h4>
+    </td>
+  </tr>
+</tfoot>
+</table>
+</div>
+
+<!-- {{eventos | json}}  É USADO PARA DESCOBRIR OS NOMES DADOS PARA AS PROPRIEDADES DA CLASSE EVENTOS-->
+
+<ng-template #template>
+  <div class="modal-body text-center">
+    <p>Tem certeza que deseja deletar o laudo de número {{this.eventoId}}?</p>
+    <button type="button" class="btn btn-default" (click)="confirm()">Sim</button>
+    <button type="button" class="btn btn-primary" (click)="decline()">Não</button>
   </div>
-
-  <!-- {{eventos | json}}  É USADO PARA DESCOBRIR OS NOMES DADOS PARA AS PROPRIEDADES DA CLASSE EVENTOS-->
-
-  <ng-template #template>
-    <div class="modal-body text-center">
-      <p>Tem certeza que deseja deletar?</p>
-      <button type="button" class="btn btn-default" (click)="confirm()" >Sim</button>
-      <button type="button" class="btn btn-primary" (click)="decline()" >Não</button>
-    </div>
-  </ng-template>
+</ng-template>

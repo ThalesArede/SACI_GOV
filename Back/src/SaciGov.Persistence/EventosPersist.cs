@@ -16,7 +16,7 @@ namespace SaciGov.Persistence
         public EventoPersist (SaciGovContext context)
         {
             _context = context;
-            /*_context.ChangeTracker.QueryTrackingBehavior = QueryTrackingBehavior.NoTracking;*/     
+            // _context.ChangeTracker.QueryTrackingBehavior = QueryTrackingBehavior.NoTracking;  
         }
 
         public async Task<Evento[]> GetAllEventosAsync(bool includePalestrantes = false) // = false torna o campo opicional

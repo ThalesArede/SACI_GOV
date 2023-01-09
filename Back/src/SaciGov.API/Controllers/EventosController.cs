@@ -43,7 +43,7 @@ public class EventosController : ControllerBase // : signfica estar herdando
     {
         try
         {
-            var evento = await _eventoService.GetEventoByIdAsync(id, true);;
+            var evento = await _eventoService.GetEventoByIdAsync(id, true);
             if (evento == null) return NoContent(); //Mensagem de erro ao procurar ID não existente
 
             return Ok(evento);
@@ -115,9 +115,9 @@ public class EventosController : ControllerBase // : signfica estar herdando
             var evento = await _eventoService.GetEventoByIdAsync(id, true);
             if (evento == null) return NoContent(); //Mensagem de erro ao procurar ID não existente
 
-            return await _eventoService.DeleteEvento(id) ?
-                Ok("Deletado") :
-                throw new Exception("Algo deu errado!");
+            return await _eventoService.DeleteEvento(id) 
+            ? Ok(new { message = "Deletado"})
+            : throw new Exception("Algo deu errado!");
         }
         catch (Exception ex)
         {

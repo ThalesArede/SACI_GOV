@@ -1,3 +1,4 @@
+using System;
 using AutoMapper;
 using SaciGov.Application.Dtos;
 using SaciGov.Domain;
@@ -5,7 +6,7 @@ using SaciGov.Domain;
 // Objeto que recebe os mapeamentos
 namespace SaciGov.API.Helpers
 {
-    public class SaciGovProfile: Profile
+    public class SaciGovProfile : Profile
     {
         public SaciGovProfile()
         {

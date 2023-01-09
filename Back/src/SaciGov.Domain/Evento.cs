@@ -1,8 +1,6 @@
 // Dentro do Domain encontramos os nomes de definição para as tabelas no Banco de Dados
 using System;
 using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
-using System.ComponentModel.DataAnnotations.Schema;
 
 namespace SaciGov.Domain
 {

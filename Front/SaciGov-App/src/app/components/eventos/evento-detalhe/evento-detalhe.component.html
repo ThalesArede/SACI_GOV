@@ -9,15 +9,15 @@
           <div class="form-group col-md-12">
             <label>Tema</label>
             <input type="text" class="form-control"
-            [ngClass]="{ 'is-invalid': f.tema?.errors && f.tema?.touched }"
+            [ngClass]="cssValidator(f.tema)"
             formControlName="tema" placeholder="Insira o Tema">
-            <div *ngIf="f.tema?.errors?.required" class="invalid-feedback">
+            <div *ngIf="f.tema.errors?.required" class="invalid-feedback">
               Tema obrigatório.
             </div>
-            <div *ngIf="f.tema?.errors?.minlength" class="invalid-feedback">
+            <div *ngIf="f.tema.errors?.minlength" class="invalid-feedback">
               Mínimo 4 caracteres.
             </div>
-            <div *ngIf="f.tema?.errors?.maxlength" class="invalid-feedback">
+            <div *ngIf="f.tema.errors?.maxlength" class="invalid-feedback">
               Máximo 50 caracteres.
             </div>
           </div>
@@ -26,18 +26,21 @@
           <div class="form-group col-md-8">
             <label>Local</label>
             <input type="text" class="form-control"
-            [ngClass]="{ 'is-invalid': f.local?.errors && f.local?.touched }"
+            [ngClass]="cssValidator(f.local)"
             formControlName="local" placeholder="Insira o local do evento">
-            <div *ngIf="f.local?.errors?.required && f.local.touched" class="invalid-feedback">
+            <div *ngIf="f.local.errors?.required && f.local.touched" class="invalid-feedback">
               Local é obrigatório.
             </div>
           </div>
           <div class="form-group col-md-4">
-            <label>Data e Hora</label>
+            <label>Data</label>
             <input type="datetime" class="form-control"
-            [ngClass]="{ 'is-invalid': f.dataEvento?.errors && f.dataEvento?.touched }"
-            formControlName="dataEvento" placeholder="dd/mm/aaaa - hh:mm">
-            <div *ngIf="f.dataEvento?.errors?.required && f.dataEvento.touched" class="invalid-feedback">
+            [ngClass]="cssValidator(f.dataEvento)"
+            bsDatepicker
+            [bsConfig]="bsConfig"
+            value="{{evento.dataEvento | DateFormatPipe}}"
+            formControlName="dataEvento" placeholder="Selecione a data de inclusão">
+            <div *ngIf="f.dataEvento.errors?.required && f.dataEvento.touched" class="invalid-feedback">
               Data e Hora é obrigatório.
             </div>
           </div>
@@ -46,7 +49,7 @@
           <div class="form-group col-md-2">
             <label>Qtd Pessoas</label>
             <input type="number" class="form-control"
-            [ngClass]="{ 'is-invalid': f.qtdPessoas?.errors && f.qtdPessoas?.touched }"
+            [ngClass]="cssValidator(f.qtdPessoas)"
             formControlName="qtdPessoas" placeholder="xxxxxx">
             <div *ngIf="f.qtdPessoas.errors?.required && f.qtdPessoas.touched" class="invalid-feedback">
               Quantidade Pessoas é obrigatório.
@@ -58,30 +61,30 @@
           <div class="form-group col-md-2">
             <label>Telefone</label>
             <input type="text" class="form-control"
-            [ngClass]="{ 'is-invalid': f.telefone?.errors && f.telefone?.touched }"
+            [ngClass]="cssValidator(f.telefone)"
             formControlName="telefone" placeholder="(ddd) 9xxxx-xxxx">
-            <div *ngIf="f.telefone?.errors?.required && f.telefone.touched" class="invalid-feedback">
+            <div *ngIf="f.telefone.errors?.required && f.telefone.touched" class="invalid-feedback">
               Telefone é obrigatório.
             </div>
           </div>
           <div class="form-group col-md-4">
             <label>e-mail</label>
             <input type="text" class="form-control"
-            [ngClass]="{ 'is-invalid': f.email?.errors && f.email?.touched }"
+            [ngClass]="cssValidator(f.email)"
             formControlName="email" placeholder="xxxxx@hotmail.com">
-            <div *ngIf="f.email?.errors?.required && f.email.touched" class="invalid-feedback">
+            <div *ngIf="f.email.errors?.required && f.email.touched" class="invalid-feedback">
               E-mail é obrigatório.
             </div>
-            <div *ngIf="f.email?.errors?.email && f.email.touched" class="invalid-feedback">
+            <div *ngIf="f.email.errors?.email && f.email.touched" class="invalid-feedback">
               Endereço de e-mail inválido.
             </div>
           </div>
           <div class="form-group col-md-4">
             <label>Imagem</label>
             <input type="text" class="form-control"
-            [ngClass]="{ 'is-invalid': f.imagemURL?.errors && f.imagemURL?.touched }"
+            [ngClass]="cssValidator(f.imagemURL)"
             formControlName="imagemURL" placeholder="Carregar imagens">
-            <div *ngIf="f.imagemURL?.errors?.required && f.imagemURL.touched" class="invalid-feedback">
+            <div *ngIf="f.imagemURL.errors?.required && f.imagemURL.touched" class="invalid-feedback">
               Imagens opcionais.
             </div>
           </div>
@@ -92,7 +95,7 @@
           <button class="btn btn-outline-secondary mr-auto border" (click)="resetForm()">
             Cancelar Evento
           </button>
-          <button class="btn btn-success" [disabled]="!form.valid">
+          <button class="btn btn-success" [disabled]="!form.valid" (click)="salvarAlteracao()">
             <!-- <span class="spinner-border spinner-border-sm mr-1"></span> // o código em questão é um spinner-->
             Salvar Evento
           </button>

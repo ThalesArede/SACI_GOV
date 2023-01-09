@@ -5,7 +5,8 @@ namespace SaciGov.Persistence.Contextos // Contexto para criação da tabela de 
 {
     public class SaciGovContext : DbContext // Herdado o DbContext
     {
-        public SaciGovContext(DbContextOptions<SaciGovContext> options) : base(options) { }// Criação de tabelas
+        public SaciGovContext(DbContextOptions<SaciGovContext> options) 
+                : base(options) { }// Criação de tabelas
             
         public DbSet<Evento> Eventos { get; set; } // Nome trocaremos para Laudos
         public DbSet<Lote> Lotes { get; set; }  // Lote será os dados sobre o imóvel e etc

@@ -19,8 +19,9 @@ export class EventoListaComponent implements OnInit {
   modalRef?: BsModalRef;
   public eventos: Evento[] = []; // Alocamos um espaço de memória e demos um array ao eventos
   public eventosFiltrados: Evento[] = [];
+  public eventoId = 0;
 
-  public larguraImagem = 120;
+  public larguraImagem = 90;
   public margemImagem = 2;
   public exibirImagem = true; // Faz parte dos atributos do botão para mostrar imagens no laudo
   private filtroListado = '';
@@ -54,7 +55,7 @@ export class EventoListaComponent implements OnInit {
 
     public ngOnInit(): void { // Diretivas nos permitem manipular o HTML, método que vai ser chamado antes de inicializar a aplicação
       this.spinner.show();
-      this.getEventos();
+      this.carregarEventos();
     }
 
     // Chamamos o getEventos e atribuimos para o this.eventos (abaixo) [Dentro dos colchetes]
@@ -62,7 +63,7 @@ export class EventoListaComponent implements OnInit {
       this.exibirImagem =  !this.exibirImagem;
     }
 
-    public getEventos(): void {
+    public carregarEventos(): void {
       this.eventoService.getEventos().subscribe({
         next: (eventos: Evento[]) => {
           this.eventos = eventos;
@@ -75,22 +76,38 @@ export class EventoListaComponent implements OnInit {
         complete: () => this.spinner.hide()
       });
     }
-
-    openModal(template: TemplateRef<any>): void {
+    // openModal chamado quando cliclamos em excluir eventos
+    openModal(event: any, template: TemplateRef<any>, eventoId: number): void {
+      event.stopPropagation();
+      this.eventoId = eventoId;
       this.modalRef = this.modalService.show(template, {class: 'modal-sm'});
     }
     // Escolhemos o que aparece na caixa de confirm, delete/ N delete
     confirm(): void {
       this.modalRef?.hide();
-      this.toastr.success('Laudo deletado com sucesso', 'Deletado!');
-    }
+      this.spinner.show();
 
-    decline(): void {
-      this.modalRef?.hide();
-      this.toastr.success('Laudo não deletado', 'Salvo!');
-    }
+      this.eventoService.deleteEvento(this.eventoId).subscribe(
+        (result: any) => {
+          if (result.message === 'Deletado') {
+            this.toastr.success('Laudo deletado com sucesso', 'Deletado!');
+            this.carregarEventos();
+          }
+        },
+        (error: any) => {
+          console.error(error);
+          this.toastr.error(`Erro ao tentar deletar o evento ${this.eventoId}`, 'Erro');
+        },
+        ).add(() => this.spinner.hide());
+      }
 
-    detalheEvento(id: number): void {
-    this.router.navigate([`eventos/detalhe/${id}`]);
-  }
-}
+      decline(): void {
+        this.modalRef?.hide();
+        this.toastr.success('Laudo não deletado', 'Salvo!');
+      }
+
+      detalheEvento(id: number): void {
+        this.router.navigate([`eventos/detalhe/${id}`]);
+      }
+    }
+    
