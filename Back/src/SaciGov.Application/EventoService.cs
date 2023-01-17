@@ -1,10 +1,10 @@
 using System;
 using System.Threading.Tasks;
-using SaciGov.Domain;
-using SaciGov.Application.Contratos;
-using SaciGov.Persistence.Contratos;
-using SaciGov.Application.Dtos;
 using AutoMapper;
+using SaciGov.Application.Contratos;
+using SaciGov.Application.Dtos;
+using SaciGov.Domain;
+using SaciGov.Persistence.Contratos;
 
 namespace SaciGov.Application
 {   
@@ -30,7 +30,7 @@ namespace SaciGov.Application
 
                 _geralPersist.Add<Evento>(evento);
 
-                if (await _geralPersist.SaveChangeAsync())
+                if (await _geralPersist.SaveChangesAsync())
                 {
                     var eventoRetorno = await _eventoPersist.GetEventoByIdAsync(evento.Id, false);
 
@@ -57,7 +57,7 @@ namespace SaciGov.Application
 
                 _geralPersist.Update<Evento>(evento);
 
-                if(await _geralPersist.SaveChangeAsync())
+                if(await _geralPersist.SaveChangesAsync())
                 {
                     var eventoRetorno = await _eventoPersist.GetEventoByIdAsync(evento.Id, false);
 
@@ -79,7 +79,7 @@ namespace SaciGov.Application
                 if (evento == null) throw new Exception("Evento para delete não encontrado!");
 
                 _geralPersist.Delete<Evento>(evento);
-                return await _geralPersist.SaveChangeAsync();
+                return await _geralPersist.SaveChangesAsync();
             }
             catch (Exception ex) // As exceções fornecem uma maneira de transferir o controle de uma parte de um programa para outra
             {

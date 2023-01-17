@@ -5,4 +5,5 @@ export interface RedeSocial {
    URL: string;
    eventoId: number;
    palestranteId: number;
+
 }

@@ -9,6 +9,13 @@ namespace SaciGov.Persistence.Contratos
     public interface IEventoPersist // Onde criamos todas as chamadas da persistencia
     {
         // Task de Eventos
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="tema">Código chave da tabela tema</param>
+        /// <param name="includePalestrantes">Código chave da tabela incluir palestrantes</param>
+        /// <returns></returns>
         Task<Evento[]> GetAllEventosByTemaAsync(string tema, bool includePalestrantes = false);
         Task<Evento[]> GetAllEventosAsync(bool includePalestrantes = false); // Trazer todos os eventos
         Task<Evento> GetEventoByIdAsync(int eventoId, bool includePalestrantes = false); // Get evento pois queremos que retorne apenas um

@@ -1,11 +1,9 @@
-using System;
-using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using SaciGov.Domain;
 using Microsoft.EntityFrameworkCore;
-using SaciGov.Persistence.Contratos;
+using SaciGov.Domain;
 using SaciGov.Persistence.Contextos;
+using SaciGov.Persistence.Contratos;
 
 namespace SaciGov.Persistence
 {
@@ -13,7 +11,7 @@ namespace SaciGov.Persistence
     {
         private readonly SaciGovContext _context;
 
-        public PalestrantePersist (SaciGovContext context)
+        public PalestrantePersist(SaciGovContext context)
         {
             _context = context;
             /*_context.ChangeTracker.QueryTrackingBehavior = QueryTrackingBehavior.NoTracking;*/    
@@ -37,7 +35,7 @@ namespace SaciGov.Persistence
             return await query.ToArrayAsync();
         }
 
-        public async Task<Palestrante[]> GetAllPalestrantesByNomeAsync(string nome, bool includeEventos = false)
+        public async Task<Palestrante[]> GetAllPalestrantesByNomeAsync(string nome, bool includeEventos)
         {
             IQueryable<Palestrante> query = _context.Palestrantes
                 .Include(p => p.RedesSociais);
@@ -55,7 +53,7 @@ namespace SaciGov.Persistence
             return await query.ToArrayAsync();
         }
 
-        public async Task<Palestrante> GetPalestranteByIdAsync(int palestranteId, bool includeEventos = false)
+        public async Task<Palestrante> GetPalestranteByIdAsync(int palestranteId, bool includeEventos)
         {
             IQueryable<Palestrante> query = _context.Palestrantes
                 .Include(p => p.RedesSociais);

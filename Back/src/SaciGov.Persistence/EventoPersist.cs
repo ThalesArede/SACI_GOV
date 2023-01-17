@@ -1,9 +1,7 @@
-using System;
-using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using SaciGov.Domain;
 using Microsoft.EntityFrameworkCore;
+using SaciGov.Domain;
 using SaciGov.Persistence.Contratos;
 using SaciGov.Persistence.Contextos;
 

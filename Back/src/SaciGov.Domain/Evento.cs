@@ -1,6 +1,7 @@
 // Dentro do Domain encontramos os nomes de definição para as tabelas no Banco de Dados
 using System;
 using System.Collections.Generic;
+using SaciGov.Domain;
 
 namespace SaciGov.Domain
 {

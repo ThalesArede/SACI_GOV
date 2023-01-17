@@ -23,7 +23,7 @@ public class EventosController : ControllerBase // : signfica estar herdando
     {
         try
         {
-            var eventos = await _eventoService.GetAllEventosAsync(true);;
+            var eventos = await _eventoService.GetAllEventosAsync(true);
             if (eventos == null) return NoContent();
 
             // Usado para ocultar as informações da API para quem estiver consumindo

@@ -1,3 +1,4 @@
+
 using Microsoft.EntityFrameworkCore;
 using SaciGov.Domain;
 
@@ -19,8 +20,8 @@ namespace SaciGov.Persistence.Contextos // Contexto para criação da tabela de 
         // PE = Palestrante Evento
         protected override void OnModelCreating(ModelBuilder modelBuilder) 
         {
-            modelBuilder.Entity<PalestranteEvento>() 
-                .HasKey(PE => new {PE.EventoId, PE.PalestranteId});
+                modelBuilder.Entity<PalestranteEvento>() 
+                    .HasKey(PE => new {PE.EventoId, PE.PalestranteId});
 
                 modelBuilder.Entity<Evento>()
                     .HasMany(e => e.RedesSociais)
@@ -29,7 +30,7 @@ namespace SaciGov.Persistence.Contextos // Contexto para criação da tabela de 
 
                 // rs - Rede Social ; e - Evento 
 
-                modelBuilder.Entity<Palestrante>() // Quando deletar o pelstrante
+                modelBuilder.Entity<Palestrante>() // Quando deletar o pelestrante
                     .HasMany(e => e.RedesSociais) // Deleta a rede social do banco também
                     .WithOne(rs => rs.Palestrante) 
                     .OnDelete(DeleteBehavior.Cascade);

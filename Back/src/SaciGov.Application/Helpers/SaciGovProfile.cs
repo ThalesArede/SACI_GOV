@@ -2,6 +2,8 @@ using System;
 using AutoMapper;
 using SaciGov.Application.Dtos;
 using SaciGov.Domain;
+using SaciGov.Persistence;
+
 
 // Objeto que recebe os mapeamentos
 namespace SaciGov.API.Helpers

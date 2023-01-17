@@ -1,10 +1,4 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Threading.Tasks;
-using SaciGov.Domain;
-using Microsoft.EntityFrameworkCore;
-using System.Globalization;
 using SaciGov.Persistence.Contratos;
 using SaciGov.Persistence.Contextos;
 
@@ -22,7 +16,7 @@ namespace SaciGov.Persistence
 
         public void Add<T>(T entity) where T : class
         {
-            _context.Add(entity);
+            _context.AddAsync(entity);
         }
 
            public void Update<T>(T entity) where T : class
@@ -40,14 +34,9 @@ namespace SaciGov.Persistence
             _context.RemoveRange(entityArray);
         }
 
-         public async Task<bool> SaveChangeAsync()
+         public async Task<bool> SaveChangesAsync()
         {
             return (await _context.SaveChangesAsync()) > 0;
-        }
-
-        public Task<bool> SaveChangesAsync()
-        {
-            throw new NotImplementedException();
         }
     }
 }
