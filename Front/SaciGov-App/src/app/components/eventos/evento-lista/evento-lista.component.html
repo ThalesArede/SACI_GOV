@@ -50,7 +50,7 @@
       <!-- Para redimencionar o tamanho das imagens exibidas eventos/component.html --> <!-- abaixo temos properties Bindings -->
       <img [collapse]="!exibirImagem"
       [isAnimated]="true"
-      src="/assets/{{evento.imagemURL}}"
+      [src]="mostraImagem(evento.imagemURL)"
       [style.width.px]="larguraImagem"
       [style.margin.px]="margemImagem">
       <!-- foi usado para redimencionar o tamanho das imagens que aparecem no eventos/laudo -->
