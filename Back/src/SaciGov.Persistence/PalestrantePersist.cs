@@ -48,8 +48,8 @@ namespace SaciGov.Persistence
             }  
 
             query = query.AsNoTracking().OrderBy(p => p.Id)
-                         .Where(p => p.Nome.ToLower().Contains(nome.ToLower()));
-                        // A cada Nome, procure o Nome, converta para lowercase e analise se contém o Nome
+                         .Where(p => p.User.PrimeiroNome.ToLower().Contains(nome.ToLower()));
+                        
             return await query.ToArrayAsync();
         }
 

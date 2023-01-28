@@ -1,10 +1,14 @@
-
-using Microsoft.EntityFrameworkCore;
 using SaciGov.Domain;
+using SaciGov.Domain.Identity;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 
 namespace SaciGov.Persistence.Contextos // Contexto para criação da tabela de eventos dentro do SQLite
 {
-    public class SaciGovContext : DbContext // Herdado o DbContext
+    public class SaciGovContext : IdentityDbContext<User, Role, int, IdentityUserClaim<int>, 
+                                                    UserRole, IdentityUserLogin<int>, 
+                                                    IdentityRoleClaim<int>, IdentityUserToken<int>>
     {
         public SaciGovContext(DbContextOptions<SaciGovContext> options) 
                 : base(options) { }// Criação de tabelas
@@ -20,20 +24,38 @@ namespace SaciGov.Persistence.Contextos // Contexto para criação da tabela de 
         // PE = Palestrante Evento
         protected override void OnModelCreating(ModelBuilder modelBuilder) 
         {
-                modelBuilder.Entity<PalestranteEvento>() 
-                    .HasKey(PE => new {PE.EventoId, PE.PalestranteId});
+            base.OnModelCreating(modelBuilder);
 
-                modelBuilder.Entity<Evento>()
-                    .HasMany(e => e.RedesSociais)
-                    .WithOne(rs => rs.Evento)
-                    .OnDelete(DeleteBehavior.Cascade); // Deletou o evento, quero que delete rede social
+            modelBuilder.Entity<UserRole>(userRole => 
+                {
+                    userRole.HasKey(ur => new { ur.UserId, ur.RoleId });
 
-                // rs - Rede Social ; e - Evento 
+                    userRole.HasOne(ur => ur.Role)
+                            .WithMany(r => r.UserRoles)
+                            .HasForeignKey(ur => ur.RoleId)
+                            .IsRequired();
 
-                modelBuilder.Entity<Palestrante>() // Quando deletar o pelestrante
-                    .HasMany(e => e.RedesSociais) // Deleta a rede social do banco também
-                    .WithOne(rs => rs.Palestrante) 
-                    .OnDelete(DeleteBehavior.Cascade);
+                    userRole.HasOne(ur => ur.User)
+                            .WithMany(r => r.UserRoles)
+                            .HasForeignKey(ur => ur.UserId)
+                            .IsRequired();
+                }
+            );
+
+            modelBuilder.Entity<PalestranteEvento>() 
+                .HasKey(PE => new { PE.EventoId, PE.PalestranteId });
+
+            modelBuilder.Entity<Evento>()
+                .HasMany(e => e.RedesSociais)
+                .WithOne(rs => rs.Evento)
+                .OnDelete(DeleteBehavior.Cascade); // Deletou o evento, quero que delete rede social
+
+            // rs - Rede Social ; e - Evento 
+
+            modelBuilder.Entity<Palestrante>() // Quando deletar o pelestrante
+                .HasMany(e => e.RedesSociais) // Deleta a rede social do banco também
+                .WithOne(rs => rs.Palestrante) 
+                .OnDelete(DeleteBehavior.Cascade);
         }
     }
 }

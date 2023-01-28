@@ -36,7 +36,9 @@ namespace SaciGov.Application.Dtos
         [EmailAddress(ErrorMessage = "O {0} não é válido.")] // -- Exibe a mensagem que o campo EMAIL é obrigatório ser válido para darmos um PUT no Swagger --
         public string Email { get; set; }
         
-
+        
+        public int UserId { get; set; }
+        public UserDto UserDto { get; set; }
         public IEnumerable<LoteDto> Lotes { get; set; }
         public IEnumerable<RedeSocialDto> RedesSociais { get; set; }
         public IEnumerable<PalestranteDto> Palestrantes { get; set; }

@@ -7,9 +7,12 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Hosting;
 using SaciGov.Application.Contratos;
 using SaciGov.Application.Dtos;
+using SaciGov.API.Extensions;
+using Microsoft.AspNetCore.Authorization;
 
 namespace SaciGov.API.Controllers;
 
+[Authorize]
 [ApiController]
 [Route("api/[controller]")]
 public class EventosController : ControllerBase // : signfica estar herdando
@@ -17,11 +20,15 @@ public class EventosController : ControllerBase // : signfica estar herdando
     private readonly IEventoService _eventoService;
 
     private readonly IWebHostEnvironment _hostEnvironment;
+    private readonly IAccountService _accountService;
 
-    public EventosController(IEventoService eventoService, IWebHostEnvironment hostEnvironment)
+    public EventosController(IEventoService eventoService, 
+                             IWebHostEnvironment hostEnvironment,
+                             IAccountService accountService)
     {
         _eventoService = eventoService;
         _hostEnvironment = hostEnvironment;
+        _accountService = accountService;
     }
 
     [HttpGet] //Chaves de requisição para chamar no Postman
@@ -30,7 +37,7 @@ public class EventosController : ControllerBase // : signfica estar herdando
     {
         try
         {
-            var eventos = await _eventoService.GetAllEventosAsync(true);
+            var eventos = await _eventoService.GetAllEventosAsync(User.GetUserId(), true);
             if (eventos == null) return NoContent();
 
             // Usado para ocultar as informações da API para quem estiver consumindo
@@ -45,12 +52,11 @@ public class EventosController : ControllerBase // : signfica estar herdando
     }
 
     [HttpGet("{id}")] //Chaves de requisição com outra rota - Rota para ID
-
     public async Task<IActionResult> GetById(int id)
     {
         try
         {
-            var evento = await _eventoService.GetEventoByIdAsync(id, true);
+            var evento = await _eventoService.GetEventoByIdAsync(User.GetUserId(), id, true);
             if (evento == null) return NoContent(); //Mensagem de erro ao procurar ID não existente
 
             return Ok(evento);
@@ -68,7 +74,7 @@ public class EventosController : ControllerBase // : signfica estar herdando
     {
         try
         {
-            var evento = await _eventoService.GetAllEventosByTemaAsync(tema, true);
+            var evento = await _eventoService.GetAllEventosByTemaAsync(User.GetUserId(), tema, true);
             if (evento == null) return NoContent();
 
             return Ok(evento);
@@ -85,7 +91,7 @@ public class EventosController : ControllerBase // : signfica estar herdando
     {
         try
         {
-            var evento = await _eventoService.GetEventoByIdAsync(eventoId, true);
+            var evento = await _eventoService.GetEventoByIdAsync(User.GetUserId(), eventoId, true);
             if (evento == null) return NoContent();
             
             var file = Request.Form.Files[0];
@@ -94,7 +100,7 @@ public class EventosController : ControllerBase // : signfica estar herdando
                 DeleteImage(evento.ImagemURL);
                 evento.ImagemURL = await SaveImage(file);
             }
-            var EventoRetorno = await _eventoService.UpdateEvento(eventoId, evento);
+            var EventoRetorno = await _eventoService.UpdateEvento(User.GetUserId(), eventoId, evento);
 
             return Ok(EventoRetorno);
         }
@@ -110,7 +116,7 @@ public class EventosController : ControllerBase // : signfica estar herdando
     {
         try
         {
-            var evento = await _eventoService.AddEventos(model);
+            var evento = await _eventoService.AddEventos(User.GetUserId(), model);
             if (evento == null) return NoContent();
 
             return Ok(evento);
@@ -127,7 +133,7 @@ public class EventosController : ControllerBase // : signfica estar herdando
     {
         try
         {
-            var evento = await _eventoService.UpdateEvento(id, model);
+            var evento = await _eventoService.UpdateEvento(User.GetUserId(), id, model);
             if (evento == null) return NoContent();
 
             return Ok(evento);
@@ -144,10 +150,10 @@ public class EventosController : ControllerBase // : signfica estar herdando
     {
         try
         {
-            var evento = await _eventoService.GetEventoByIdAsync(id, true);
+            var evento = await _eventoService.GetEventoByIdAsync(User.GetUserId(), id, true);
             if (evento == null) return NoContent(); //Mensagem de erro ao procurar ID não existente
 
-            if (await _eventoService.DeleteEvento(id)) 
+            if (await _eventoService.DeleteEvento(User.GetUserId(), id)) 
             {
                 DeleteImage(evento.ImagemURL);
                 return Ok(new { message = "Deletado"});

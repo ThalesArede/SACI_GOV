@@ -2,8 +2,11 @@
 using System;
 using System.Collections.Generic;
 using SaciGov.Domain;
+using SaciGov.Domain.Identity;
 
 namespace SaciGov.Domain
+
+
 {
     public class Evento
     {
@@ -15,6 +18,8 @@ namespace SaciGov.Domain
         public string ImagemURL {get; set; } // Relatório fotográfico da data da vistoria realizada no imóvel
         public string Telefone { get; set; }
         public string Email { get; set; }
+        public int UserId { get; set; }
+        public User User { get; set; }
         public IEnumerable<Lote> Lotes { get; set; } // Construções; Benfeitorias; Instalações
         public IEnumerable<RedeSocial> RedesSociais { get; set; } // Retorna uma lista de redes sociais
         public IEnumerable<PalestranteEvento> PalestrantesEventos { get; set; } // Retorna uma lista de palestrantes

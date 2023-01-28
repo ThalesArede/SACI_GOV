@@ -2,6 +2,7 @@ using System;
 using AutoMapper;
 using SaciGov.Application.Dtos;
 using SaciGov.Domain;
+using SaciGov.Domain.Identity;
 using SaciGov.Persistence;
 
 
@@ -16,6 +17,10 @@ namespace SaciGov.API.Helpers
             CreateMap<Lote, LoteDto>().ReverseMap();
             CreateMap<RedeSocial, RedeSocialDto>().ReverseMap();
             CreateMap<Palestrante, PalestranteDto>().ReverseMap();
+
+            CreateMap<User, UserDto>().ReverseMap();
+            CreateMap<User, UserLoginDto>().ReverseMap();
+            CreateMap<User, UserUpdateDto>().ReverseMap();
         }
     }
 }

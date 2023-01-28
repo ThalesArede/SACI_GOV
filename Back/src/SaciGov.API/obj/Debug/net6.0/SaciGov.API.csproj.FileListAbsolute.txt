@@ -65,3 +65,17 @@ C:\VSCode_Pojects\SaciGov\Back\src\SaciGov.API\obj\Debug\net6.0\refint\SaciGov.A
 C:\VSCode_Pojects\SaciGov\Back\src\SaciGov.API\obj\Debug\net6.0\SaciGov.API.pdb
 C:\VSCode_Pojects\SaciGov\Back\src\SaciGov.API\obj\Debug\net6.0\SaciGov.API.genruntimeconfig.cache
 C:\VSCode_Pojects\SaciGov\Back\src\SaciGov.API\obj\Debug\net6.0\ref\SaciGov.API.dll
+C:\VSCode_Pojects\SaciGov\back\src\SaciGov.API\bin\Debug\net6.0\Microsoft.AspNetCore.Cryptography.Internal.dll
+C:\VSCode_Pojects\SaciGov\back\src\SaciGov.API\bin\Debug\net6.0\Microsoft.AspNetCore.Cryptography.KeyDerivation.dll
+C:\VSCode_Pojects\SaciGov\back\src\SaciGov.API\bin\Debug\net6.0\Microsoft.AspNetCore.Identity.EntityFrameworkCore.dll
+C:\VSCode_Pojects\SaciGov\back\src\SaciGov.API\bin\Debug\net6.0\Microsoft.Extensions.Identity.Core.dll
+C:\VSCode_Pojects\SaciGov\back\src\SaciGov.API\bin\Debug\net6.0\Microsoft.Extensions.Identity.Stores.dll
+C:\VSCode_Pojects\SaciGov\Back\src\SaciGov.API\bin\Debug\net6.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll
+C:\VSCode_Pojects\SaciGov\Back\src\SaciGov.API\bin\Debug\net6.0\Microsoft.IdentityModel.Abstractions.dll
+C:\VSCode_Pojects\SaciGov\Back\src\SaciGov.API\bin\Debug\net6.0\Microsoft.IdentityModel.JsonWebTokens.dll
+C:\VSCode_Pojects\SaciGov\Back\src\SaciGov.API\bin\Debug\net6.0\Microsoft.IdentityModel.Logging.dll
+C:\VSCode_Pojects\SaciGov\Back\src\SaciGov.API\bin\Debug\net6.0\Microsoft.IdentityModel.Protocols.dll
+C:\VSCode_Pojects\SaciGov\Back\src\SaciGov.API\bin\Debug\net6.0\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+C:\VSCode_Pojects\SaciGov\Back\src\SaciGov.API\bin\Debug\net6.0\Microsoft.IdentityModel.Tokens.dll
+C:\VSCode_Pojects\SaciGov\Back\src\SaciGov.API\bin\Debug\net6.0\System.IdentityModel.Tokens.Jwt.dll
+C:\VSCode_Pojects\SaciGov\Back\src\SaciGov.API\bin\Debug\net6.0\System.Security.Permissions.dll
