@@ -52,9 +52,12 @@ namespace SaciGov.API.Controllers
                     return BadRequest("Usuário já existe");
 
                 var user = await _accountService.CreateAccountAsync(userDto);
-                
                 if (user != null )
-                    return Ok(user);
+                    return Ok(new {
+                        userName = user.UserName,
+                        PrimeiroNome = user.PrimeiroNome,
+                        token = _tokenService.CreateToken(user).Result
+                    });
 
                 return BadRequest("Usuário não criado, tente novamente!");
             }
@@ -75,7 +78,7 @@ namespace SaciGov.API.Controllers
                 if (user == null) return Unauthorized("Usuário ou senha inválido");
 
                 var result = await _accountService.CheckUserPasswordAsync(user, userLogin.Password);
-                if (result.Succeeded) return Unauthorized();
+                if (!result.Succeeded) return Unauthorized();
 
                 return Ok (new
                 {

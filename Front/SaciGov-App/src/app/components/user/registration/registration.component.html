@@ -6,7 +6,7 @@
     </div>
   </div>
   <div class="col-md-6">
-    <form [formGroup]="form" class="p-1">
+    <form [formGroup]="form" class="p-1" (ngSubmit)="register()">
       <div class="pb-2 d-block d-md-none">
         <h3 class="border-bottom">Cadastro de Usuário</h3>
       </div>
@@ -37,7 +37,7 @@
         <input class="form-control" type="text"
         formControlName="email"
         [ngClass]="{'is-invalid': f.email.errors && f.email.touched}"
-        placeholder="Insira o Nome Completo" />
+        placeholder="Insira um E-mail" />
         <div *ngIf="f.email.errors?.required && f.email.touched" class="invalid-feedback">
           E-mail obrigatório.
         </div>
@@ -59,14 +59,14 @@
         <div class="form-group col-sm-6">
           <label for="">Senha:</label>
           <input class="form-control" type="password"
-          formControlName="senha"
-          [ngClass]="{'is-invalid': f.senha.errors && f.senha.touched}"
+          formControlName="password"
+          [ngClass]="{'is-invalid': f.password.errors && f.password.touched}"
           placeholder="Digite uma Senha" />
-          <div *ngIf="f.senha.errors?.required && f.senha.touched"
+          <div *ngIf="f.password.errors?.required && f.password.touched"
           class="invalid-feedback">
           Senha é obrigatório.
         </div>
-        <div *ngIf="f.senha.errors?.minlength && f.senha.touched"
+        <div *ngIf="f.password.errors?.minlength && f.password.touched"
         class="invalid-feedback">
         Deve conter no mínimo 6 caracteres.
       </div>
@@ -74,39 +74,39 @@
     <div class="form-group col-sm-6">
       <label for="">Confirmar Senha:</label>
       <input class="form-control" type="password"
-      formControlName="confirmeSenha"
-      [ngClass]="{'is-invalid': f.confirmeSenha.errors && f.confirmeSenha.touched}"
+      formControlName="confirmePassword"
+      [ngClass]="{'is-invalid': f.confirmePassword.errors && f.confirmePassword.touched}"
       placeholder="Confirme a Senha" />
-      <div *ngIf="f.confirmeSenha.errors?.required"
-        class="invalid-feedback">
-        Confirmação de Senha obrigatório.
-      </div>
-      <div *ngIf="f.confirmeSenha.errors?.mustMatch"
-        class="invalid-feedback">
-        As senhas devem corresponder.
-      </div>
+      <div *ngIf="f.confirmePassword.errors?.required"
+      class="invalid-feedback">
+      Confirmação de Senha obrigatório.
     </div>
+    <div *ngIf="f.confirmePassword.errors?.mustMatch"
+    class="invalid-feedback">
+    As senhas devem corresponder.
   </div>
-  <div class="form-row p-1 mb-3">
-    <div class="custom-control custom-checkbox">
-      <input type="checkbox" class="custom-control-input" id="customCheck1">
-      <label class="custom-control-label">Eu concordo com os <a href="#">Termos de Uso</a>.</label>
-    </div>
+</div>
+</div>
+<div class="form-row p-1 mb-3">
+  <div class="custom-control custom-checkbox">
+    <input type="checkbox" class="custom-control-input" id="customCheck1">
+    <label class="custom-control-label">Eu concordo com os <a href="#">Termos de Uso</a>.</label>
   </div>
-  <div class="form-row">
-    <div class="form-group col-12">
-      <button class="btn btn-lg btn-success btn-block px-5">
-        Registar
-      </button>
-    </div>
+</div>
+<div class="form-row">
+  <div class="form-group col-12">
+    <button [disabled]="form.invalid" class="btn btn-lg btn-success btn-block px-5" type="submit">
+      Registar
+    </button>
   </div>
-  <div class="form-row">
-    <div class="form-group col-12">
-      <a class="btn btn-link btn-block" routerLink="/user/login">
-        Já sou Cadastrado
-      </a>
-    </div>
+</div>
+<div class="form-row">
+  <div class="form-group col-12">
+    <a class="btn btn-link btn-block" routerLink="/user/login">
+      Já sou Cadastrado
+    </a>
   </div>
+</div>
 </form>
 </div>
 </div>

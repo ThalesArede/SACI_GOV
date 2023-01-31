@@ -1,5 +1,5 @@
 import { AbstractControl, FormArray, FormBuilder,
-    FormControl, FormGroup, Validators } from '@angular/forms';
+         FormControl, FormGroup, Validators } from '@angular/forms';
 import { Component, OnInit, TemplateRef } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CompileTemplateMetadata } from '@angular/compiler';
@@ -21,7 +21,7 @@ import { environment } from '@environments/environment';
 @Component({
   selector: 'app-evento-detalhe',
   templateUrl: './evento-detalhe.component.html',
-  styleUrls: ['./evento-detalhe.component.scss'],
+  styleUrls: ['./evento-detalhe.component.scss']
   })
 
 export class EventoDetalheComponent implements OnInit {
@@ -47,7 +47,7 @@ export class EventoDetalheComponent implements OnInit {
   }
 
   get bsConfig() : any {
-    return  {  dateInputFormat: 'DD/MM/YYYY HH:mm',
+    return  {  dateInputFormat: 'DD/MM/YYYY hh:mm a',
       adaptivePosition: true,
       isAnimated: true,
       containerClass: 'theme-default',
@@ -57,7 +57,7 @@ export class EventoDetalheComponent implements OnInit {
 
   get bsConfigLote() : any {
     return  {
-      dateInputFormat: 'DD/MM/YYYY HH:mm',
+      dateInputFormat: 'DD/MM/YYYY hh:mm a',
       adaptivePosition: true,
       isAnimated: true,
       containerClass: 'theme-default',
@@ -73,10 +73,10 @@ export class EventoDetalheComponent implements OnInit {
       private toastr: ToastrService,
       private modalService: BsModalService,
       private router: Router,
-      private loteService: LoteService) {
-
-  this.localeService.use('pt-br'); // Deixa o calendário dentro +NOVO em PT-BR
-  }
+      private loteService: LoteService,
+    ) {
+        this.localeService.use('pt-BR'); // Deixa o calendário dentro +NOVO em PT-BR
+      }
 
   public carregarEvento(): void {
     this.eventoId = +this.activatedRouter.snapshot.paramMap.get('id');
@@ -91,10 +91,8 @@ export class EventoDetalheComponent implements OnInit {
         this.evento = {...evento};
         this.form.patchValue(this.evento);
 
-        if(this.evento.imagemURL !== '') {
-
+        if (this.evento.imagemURL !== '') {
           this.imagemURL = environment.apiURL + 'resources/images/' + this.evento.imagemURL;
-
         }
 
         this.carregarLotes();
