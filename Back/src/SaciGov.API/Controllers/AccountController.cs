@@ -99,17 +99,23 @@ namespace SaciGov.API.Controllers
         {
             try
             {
+                if(userUpdateDto.UserName != User.GetUserName())
+                    return Unauthorized("Usuário Inválido");
+
                 var user = await _accountService.GetUserByUserNameAsync(User.GetUserName());
                 if (user == null) return Unauthorized("Usuário inválido");
 
                 var userReturn = await _accountService.UpdateAccount(userUpdateDto);
                 if (userReturn == null) return NoContent();
 
-                return Ok(userReturn);
+                return Ok(new {
+                    userName = userReturn.UserName,
+                    PrimeiroNome = userReturn.PrimeiroNome,
+                    token = _tokenService.CreateToken(userReturn).Result
+                });
             }
-            catch (Exception ex)
-            {
-            return this.StatusCode(StatusCodes.Status500InternalServerError,
+                catch (Exception ex) {
+                return this.StatusCode(StatusCodes.Status500InternalServerError,
                 $"Erro ao tentar atualizar usuário. Erro: {ex.Message}");
             }
         }

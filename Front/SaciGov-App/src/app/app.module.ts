@@ -32,6 +32,7 @@ import { EventoService } from './services/evento.service';
 import { AccountService } from './services/account.service';
 
 import { UserComponent } from './components/user/user.component';
+import { HomeComponent } from './components/home/home.component';
 import { LoginComponent } from './components/user/login/login.component';
 import { RegistrationComponent } from './components/user/registration/registration.component';
 import { EventoListaComponent } from './components/eventos/evento-lista/evento-lista.component';
@@ -57,6 +58,7 @@ defineLocale('pt-br', ptBrLocale);
     EventoDetalheComponent,
     EventoListaComponent,
     UserComponent,
+    HomeComponent,
     LoginComponent,
     RegistrationComponent,
   ],
@@ -87,7 +89,6 @@ defineLocale('pt-br', ptBrLocale);
     LoteService,
     { provide: HTTP_INTERCEPTORS, useClass: JwtInterceptor, multi: true },
   ],
-  bootstrap: [AppComponent],
-  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  bootstrap: [AppComponent]
 })
 export class AppModule { }

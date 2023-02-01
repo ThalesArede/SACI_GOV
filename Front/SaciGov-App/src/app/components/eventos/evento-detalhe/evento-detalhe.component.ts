@@ -75,7 +75,7 @@ export class EventoDetalheComponent implements OnInit {
       private router: Router,
       private loteService: LoteService,
     ) {
-        this.localeService.use('pt-BR'); // Deixa o calendário dentro +NOVO em PT-BR
+        this.localeService.use('pt-br'); // Deixa o calendário dentro +NOVO em PT-BR
       }
 
   public carregarEvento(): void {

@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "q4TTTd7a3fh5zsWcBYi9mm2Ph3UNDowRnj2UXf+0PSPmWWTxV63cmzh8z4TfRy3oFRJvaS1dOsGqvxMjk9RdUw==",
+  "dgSpecHash": "eFNmgufFmJtfFZDT4TcJc4Wa5hFngkH7J+ms23pBrE9BwtyA6aNKze8toieqTcaHDHLJyYF64aYpkDkPsjb47A==",
   "success": true,
-  "projectFilePath": "C:\\VSCode_Pojects\\SaciGov\\Back\\src\\SaciGov.API\\SaciGov.API.csproj",
+  "projectFilePath": "C:\\VSCode_Pojects\\SaciGov\\back\\src\\SaciGov.API\\SaciGov.API.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\thale\\.nuget\\packages\\automapper\\12.0.0\\automapper.12.0.0.nupkg.sha512",
     "C:\\Users\\thale\\.nuget\\packages\\automapper.extensions.microsoft.dependencyinjection\\12.0.0\\automapper.extensions.microsoft.dependencyinjection.12.0.0.nupkg.sha512",
