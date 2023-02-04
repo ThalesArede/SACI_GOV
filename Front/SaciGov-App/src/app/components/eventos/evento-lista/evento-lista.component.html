@@ -9,7 +9,7 @@
         type="text"
         class="form-control"
         placeholder="Consulta de laudos"
-        [(ngModel)]="filtroLista">
+        (input)="filtrarEventos($event.target)">
       </div>
     </div>
     <div>
@@ -20,7 +20,6 @@
     </div>
   </div>
   <!-- <h3>Filtro: {{filtroLista}}</h3> -->
-
   <table class="table table-striped table-hover">
     <thead class="thead-dark">
       <tr>
@@ -43,10 +42,9 @@
     </tr>
   </thead>
   <tbody *ngIf="eventos && eventos.length">
-    <tr *ngFor="let evento of eventosFiltrados" (click)="detalheEvento(evento.id)"
+    <tr *ngFor="let evento of eventos" (click)="detalheEvento(evento.id)"
     style="cursor: pointer;"> <!-- ng é uma Diretiva Estrutural usando Binding e Interpolações -->
     <td class="d-none d-md-table-cell">
-
       <!-- Para redimencionar o tamanho das imagens exibidas eventos/component.html --> <!-- abaixo temos properties Bindings -->
       <img [collapse]="!exibirImagem"
       [isAnimated]="true"
@@ -54,7 +52,6 @@
       [style.width.px]="larguraImagem"
       [style.margin.px]="margemImagem">
       <!-- foi usado para redimencionar o tamanho das imagens que aparecem no eventos/laudo -->
-
       <!-- Abaixo temos interpolações -->
     </td>
     <td>{{evento.id}}</td>
@@ -64,8 +61,7 @@
     <td class="d-none d-md-table-cell">{{evento.qtdPessoas}}</td>
     <td class="d-none d-md-table-cell">{{evento.lotes[0]?.nome | uppercase}}</td>
     <td>
-
-      <!-- Os três botões disponibilizados abaixo de eventos > opções -->
+      <!-- Os três botões disponibilizados abaixo de eventos | Opções -->
       <button type="button" class="btn btn-primary btn-sm mr-2" tooltip="Visualizar">
         <i class="fa-solid fa-eye"></i> <!-- botão de visualizar em eventos -->
       </button> <!-- mr-2 significa o espaço entre os botões -->
@@ -74,22 +70,38 @@
       </button>
       <button type="button" class="btn btn-danger btn-sm" tooltip="Excluir" (click)="openModal($event, template, evento.id)">
         <i class="fa-solid fa-trash"></i> <!-- botão de excluir em eventos -->
-      </button>
-    </td>
-  </tr>
-</tbody>
-<tfoot *ngIf="!eventos.length">
-  <tr>
-    <td colspan="8" class="text-center"> <!-- Centraliza na aba Eventos do projeto a mensagem nenhum evento encontrado -->
-      <h4>Nenhum laudo encontrado</h4>
-    </td>
-  </tr>
-</tfoot>
+        </button>
+      </td>
+    </tr>
+  </tbody>
+  <tfoot *ngIf="!eventos.length">
+    <tr>
+      <td colspan="8" class="text-center"> <!-- Centraliza na aba Eventos do projeto a mensagem nenhum evento encontrado -->
+        <h4>Nenhum laudo encontrado</h4>
+      </td>
+    </tr>
+  </tfoot>
 </table>
+<div class="d-flex justify-content-center">
+
+  <pagination
+    [boundaryLinks]="true"
+
+    [totalItems]="pagination.totalItems"
+    [itemsPerPage]="pagination.itemsPerPage"
+    [(ngModel)]="pagination.currentPage"
+    (pageChanged)="pageChanged($event)"
+
+    pageBtnClass="btn"
+    previousText="&lsaquo;"
+    nextText="&rsaquo;"
+    firstText="&laquo;"
+    lastText="&raquo;">
+  </pagination>
+
+  </div>
 </div>
-
 <!-- {{eventos | json}}  É USADO PARA DESCOBRIR OS NOMES DADOS PARA AS PROPRIEDADES DA CLASSE EVENTOS-->
-
 <ng-template #template>
   <div class="modal-body text-center">
     <p>Tem certeza que deseja deletar o laudo de número {{this.eventoId}}?</p>

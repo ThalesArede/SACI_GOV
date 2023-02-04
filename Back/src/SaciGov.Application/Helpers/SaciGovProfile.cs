@@ -3,7 +3,7 @@ using AutoMapper;
 using SaciGov.Application.Dtos;
 using SaciGov.Domain;
 using SaciGov.Domain.Identity;
-using SaciGov.Persistence;
+using SaciGov.Persistence.Models;
 
 
 // Objeto que recebe os mapeamentos

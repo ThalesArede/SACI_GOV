@@ -10,7 +10,7 @@ import { UserUpdate } from '@app/models/identity/UserUpdate';
 @Component({
   selector: 'app-perfil',
   templateUrl: './perfil.component.html',
-  styleUrls: ['./perfil.component.scss']
+  styleUrls: ['./perfil.component.scss'],
 })
 export class PerfilComponent implements OnInit {
 
@@ -51,38 +51,42 @@ export class PerfilComponent implements OnInit {
 
   private validation(): void {
     const formOptions: AbstractControlOptions = {
-      validators: ValidatorField.MustMatch('password', 'confirmePassword')
+      validators: ValidatorField.MustMatch('password', 'confirmePassword'),
     };
 
     this.form = this.fb.group({
       userName: [''],
-      titulo: ['NaoInformado', Validators.required],
-      primeiroNome: ['', Validators.required],
-      ultimoNome: ['', Validators.required],
-      email: ['', [Validators.required, Validators.email]],
-      phoneNumber: ['', [Validators.required]],
-      descricao: ['', Validators.required],
-      funcao: ['NaoInformado', Validators.required],
-      password: ['', [Validators.minLength(4), Validators.nullValidator]],
-      confirmePassword: ['', Validators.nullValidator]
-    },
-      formOptions);
+        titulo: ['NaoInformado', Validators.required],
+        primeiroNome: ['', Validators.required],
+        ultimoNome: ['', Validators.required],
+        email: ['', [Validators.required, Validators.email]],
+        phoneNumber: ['', [Validators.required]],
+        descricao: ['', Validators.required],
+        funcao: ['NaoInformado', Validators.required],
+        password: ['', [Validators.minLength(4), Validators.nullValidator]],
+        confirmePassword: ['', Validators.nullValidator],
+      },
+      formOptions
+    );
   }
 
     // Conveniente para pegar um FormField apenas com a letra F
-  get f(): any { return this.form.controls; }
+  get f(): any {
+    return this.form.controls; }
 
   onSubmit(): void {
-    this.atualizarUsuario()
+    this.atualizarUsuario();
   }
 
   public atualizarUsuario() {
     this.userUpdate = { ...this.form.value }
     this.spinner.show();
 
-    this.accountService.updateUser(this.userUpdate).subscribe(
-      () => this.toaster.success('Usuário atualizado', 'Sucesso'),
-      (error) => {
+    this.accountService
+      .updateUser(this.userUpdate)
+      .subscribe(
+        () => this.toaster.success('Usuário atualizado!', 'Sucesso'),
+        (error) => {
           this.toaster.error(error.error);
           console.error(error);
         }

@@ -27,26 +27,28 @@ export class RegistrationComponent implements OnInit {
     this.validation();
   }
 
-  private validation(): void{
+  private validation(): void {
 
     const formOptions: AbstractControlOptions = {
       validators: ValidatorField.MustMatch('password', 'confirmePassword')
     };
 
     this.form = this.fb.group({
-
       primeiroNome: ['', Validators.required],
       ultimoNome: ['', Validators.required],
-      email:['', [Validators.required, Validators.email]],
+      email: ['',
+        [Validators.required, Validators.email]
+      ],
       userName: ['', Validators.required],
-      password: ['', [Validators.required, Validators.minLength(4)]],
+      password: ['',
+        [Validators.required, Validators.minLength(4)]
+      ],
       confirmePassword: ['', Validators.required],
-
     }, formOptions);
   }
 
   register(): void {
-    this.user = {...this.form.value};
+    this.user = { ...this.form.value };
     this.accountService.register(this.user).subscribe(
       () => this.router.navigateByUrl('/dashboard'),
       (error: any) => this.toaster.error(error.error)

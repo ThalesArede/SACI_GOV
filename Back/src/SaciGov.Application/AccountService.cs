@@ -81,16 +81,14 @@ namespace SaciGov.Application {
                 _mapper.Map(userUpdateDto, user);
 
                 if (userUpdateDto.Password != null) {
-
-                var token = await _userManager.GeneratePasswordResetTokenAsync(user);
-                await _userManager.ResetPasswordAsync(user, token, userUpdateDto.Password);
+                    var token = await _userManager.GeneratePasswordResetTokenAsync(user);
+                    await _userManager.ResetPasswordAsync(user, token, userUpdateDto.Password);
                 }
 
                 _userPersist.Update<User>(user);
 
                 if(await _userPersist.SaveChangesAsync()) {
                     var userRetorno = await _userPersist.GetUserByUserNameAsync(user.UserName);
-                    
                     return _mapper.Map<UserUpdateDto>(userRetorno);
                 }
                 return null;

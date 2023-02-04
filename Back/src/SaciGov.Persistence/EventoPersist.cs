@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using SaciGov.Domain;
 using SaciGov.Persistence.Contratos;
 using SaciGov.Persistence.Contextos;
+using SaciGov.Persistence.Models;
 
 namespace SaciGov.Persistence
 {
@@ -17,7 +18,7 @@ namespace SaciGov.Persistence
             // _context.ChangeTracker.QueryTrackingBehavior = QueryTrackingBehavior.NoTracking;  
         }
 
-        public async Task<Evento[]> GetAllEventosAsync(int userId, bool includePalestrantes = false) // = false torna o campo opicional
+        public async Task<PageList<Evento>> GetAllEventosAsync(int userId, PageParams pageParams, bool includePalestrantes = false) // = false torna o campo opicional
         {
             IQueryable<Evento> query = _context.Eventos
                 .Include(e => e.Lotes)
@@ -30,30 +31,12 @@ namespace SaciGov.Persistence
                     .ThenInclude(pe => pe.Palestrante);
             }  
             query = query.AsNoTracking()
-                         .Where(e => e.UserId == userId)
+                         .Where(e => (e.Tema.ToLower().Contains(pageParams.Term.ToLower()) ||
+                                      e.Local.ToLower().Contains(pageParams.Term.ToLower())) && 
+                                     e.UserId == userId)
                          .OrderBy(e => e.Id);
 
-            return await query.ToArrayAsync();
-        }
-
-        public async Task<Evento[]> GetAllEventosByTemaAsync(int userId, string tema, bool includePalestrantes = false)
-        {
-            IQueryable<Evento> query = _context.Eventos
-                .Include(e => e.Lotes)
-                .Include(e => e.RedesSociais);
-
-            if (includePalestrantes) {
-                
-                query = query
-                    .Include(e => e.PalestrantesEventos) // A cada palestranteEventos, inclua palestrante
-                    .ThenInclude(pe => pe.Palestrante);
-            }  
-            // A cada evento, procure o tema, converta para lowercase e analise se contém o tema                       
-            query = query.AsNoTracking().OrderBy(e => e.Id)
-                         .Where(e => e.Tema.ToLower().Contains(tema.ToLower()) && 
-                                     e.UserId == userId);
-                         
-            return await query.ToArrayAsync();
+            return await PageList<Evento>.CreateAsync(query, pageParams.PageNumber, pageParams.pageSize);
         }
 
         public async Task<Evento> GetEventoByIdAsync(int userId, int eventoId, bool includePalestrantes = false)

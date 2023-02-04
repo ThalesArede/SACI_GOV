@@ -9,6 +9,7 @@ using SaciGov.Application.Contratos;
 using SaciGov.Application.Dtos;
 using SaciGov.API.Extensions;
 using Microsoft.AspNetCore.Authorization;
+using SaciGov.Persistence.Models;
 
 namespace SaciGov.API.Controllers;
 
@@ -32,24 +33,23 @@ public class EventosController : ControllerBase // : signfica estar herdando
     }
 
     [HttpGet] //Chaves de requisição para chamar no Postman
-
-    public async Task<IActionResult> Get() // IAction nos permite retornar o status code do HTTP
-    {
-        try
+    public async Task<IActionResult> Get([FromQuery] PageParams pageParams)
         {
-            var eventos = await _eventoService.GetAllEventosAsync(User.GetUserId(), true);
-            if (eventos == null) return NoContent();
+            try
+            {
+                var eventos = await _eventoService.GetAllEventosAsync(User.GetUserId(), pageParams, true);
+                if (eventos == null) return NoContent();
 
-            // Usado para ocultar as informações da API para quem estiver consumindo
-            
-            return Ok(eventos);
+                Response.AddPagination(eventos.CurrentPage, eventos.PageSize, eventos.TotalCount, eventos.TotalPages);
+
+                return Ok(eventos);
+            }
+            catch (Exception ex)
+            {
+                return this.StatusCode(StatusCodes.Status500InternalServerError,
+                    $"Erro ao tentar recuperar eventos. Erro: {ex.Message}");
+            }
         }
-        catch (Exception ex)
-        {
-            return this.StatusCode(StatusCodes.Status500InternalServerError,
-            $"Erro ao tentar recuperar eventos. Erro: {ex.Message}");
-        }
-    }
 
     [HttpGet("{id}")] //Chaves de requisição com outra rota - Rota para ID
     public async Task<IActionResult> GetById(int id)
@@ -58,24 +58,6 @@ public class EventosController : ControllerBase // : signfica estar herdando
         {
             var evento = await _eventoService.GetEventoByIdAsync(User.GetUserId(), id, true);
             if (evento == null) return NoContent(); //Mensagem de erro ao procurar ID não existente
-
-            return Ok(evento);
-        }
-        catch (Exception ex)
-        {
-            return this.StatusCode(StatusCodes.Status500InternalServerError,
-            $"Erro ao tentar recuperar eventos. Erro: {ex.Message}");
-        }
-    }
-
-    [HttpGet("{tema}/tema")] //Chaves de requisição com outra rota - Rota para Tema
-
-    public async Task<IActionResult> GetByTema(string tema)
-    {
-        try
-        {
-            var evento = await _eventoService.GetAllEventosByTemaAsync(User.GetUserId(), tema, true);
-            if (evento == null) return NoContent();
 
             return Ok(evento);
         }
