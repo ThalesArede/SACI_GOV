@@ -10,6 +10,7 @@ using SaciGov.Application.Dtos;
 using SaciGov.API.Extensions;
 using Microsoft.AspNetCore.Authorization;
 using SaciGov.Persistence.Models;
+using SaciGov.API.Helpers;
 
 namespace SaciGov.API.Controllers;
 
@@ -19,16 +20,16 @@ namespace SaciGov.API.Controllers;
 public class EventosController : ControllerBase // : signfica estar herdando
 {  
     private readonly IEventoService _eventoService;
-
-    private readonly IWebHostEnvironment _hostEnvironment;
+    private readonly IUtil _util;
     private readonly IAccountService _accountService;
+    private readonly string _destino = "Images";
 
     public EventosController(IEventoService eventoService, 
-                             IWebHostEnvironment hostEnvironment,
+                             IUtil util,
                              IAccountService accountService)
     {
         _eventoService = eventoService;
-        _hostEnvironment = hostEnvironment;
+        _util = util;
         _accountService = accountService;
     }
 
@@ -79,11 +80,11 @@ public class EventosController : ControllerBase // : signfica estar herdando
             var file = Request.Form.Files[0];
             if (file.Length > 0) 
             {
-                DeleteImage(evento.ImagemURL);
-                evento.ImagemURL = await SaveImage(file);
+                _util.DeleteImage(evento.ImagemURL, _destino);
+                evento.ImagemURL = await _util.SaveImage(file, _destino);
             }
+            
             var EventoRetorno = await _eventoService.UpdateEvento(User.GetUserId(), eventoId, evento);
-
             return Ok(EventoRetorno);
         }
         catch (Exception ex)
@@ -137,7 +138,7 @@ public class EventosController : ControllerBase // : signfica estar herdando
 
             if (await _eventoService.DeleteEvento(User.GetUserId(), id)) 
             {
-                DeleteImage(evento.ImagemURL);
+                _util.DeleteImage(evento.ImagemURL, _destino);
                 return Ok(new { message = "Deletado"});
             }
             else 
@@ -151,33 +152,5 @@ public class EventosController : ControllerBase // : signfica estar herdando
             return this.StatusCode(StatusCodes.Status500InternalServerError,
                 $"Erro ao tentar deletar eventos. Erro: {ex.Message}");
         }
-    }
-
-    [NonAction]
-    public async Task<string> SaveImage(IFormFile imageFile) 
-    {
-        string imageName = new String(Path.GetFileNameWithoutExtension(imageFile.FileName)
-                                          .Take(10)
-                                          .ToArray()
-                                         ).Replace(' ', '-');
-
-        imageName = $"{imageName}{DateTime.UtcNow.ToString("yymmssfff")}{Path.GetExtension(imageFile.FileName)}";
-
-        var imagePath = Path.Combine(_hostEnvironment.ContentRootPath, @"Resources/Images", imageName);
-
-        using (var fileStream = new FileStream(imagePath, FileMode.Create))
-        {
-            await imageFile.CopyToAsync(fileStream);
-        }
-
-        return imageName;
-    }
-
-    [NonAction]
-    public void DeleteImage(string imageName) 
-    {
-        var imagePath = Path.Combine(_hostEnvironment.ContentRootPath, @"Resources/Images", imageName);
-        if (System.IO.File.Exists(imagePath))
-            System.IO.File.Delete(imagePath);
     }
 }

@@ -8,7 +8,6 @@ namespace SaciGov.Persistence.Contratos
 {
     public interface IGeralPersist // Onde criamos todas as chamadas da persistencia
     {
-
         //Nossos itens gerais, qualquer ADD, UPT e DEL, passará por estes itens
         void Add<T>(T entity) where T: class;
         void Update<T>(T entity) where T: class;

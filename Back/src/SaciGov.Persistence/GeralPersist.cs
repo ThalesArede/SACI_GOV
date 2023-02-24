@@ -19,7 +19,7 @@ namespace SaciGov.Persistence
             _context.AddAsync(entity);
         }
 
-           public void Update<T>(T entity) where T : class
+        public void Update<T>(T entity) where T : class
         {
             _context.Update(entity);
         }

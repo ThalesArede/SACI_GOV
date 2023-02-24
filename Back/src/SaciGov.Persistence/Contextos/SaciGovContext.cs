@@ -27,7 +27,7 @@ namespace SaciGov.Persistence.Contextos // Contexto para criação da tabela de 
             base.OnModelCreating(modelBuilder);
 
             modelBuilder.Entity<UserRole>(userRole => 
-                {
+            {
                     userRole.HasKey(ur => new { ur.UserId, ur.RoleId });
 
                     userRole.HasOne(ur => ur.Role)
@@ -39,8 +39,7 @@ namespace SaciGov.Persistence.Contextos // Contexto para criação da tabela de 
                             .WithMany(r => r.UserRoles)
                             .HasForeignKey(ur => ur.UserId)
                             .IsRequired();
-                }
-            );
+            });
 
             modelBuilder.Entity<PalestranteEvento>() 
                 .HasKey(PE => new { PE.EventoId, PE.PalestranteId });

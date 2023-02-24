@@ -8,58 +8,70 @@ import { UserUpdate } from '@app/models/identity/UserUpdate';
 
 @Injectable()
 
-export class AccountService {
+export class AccountService
+{
   private currentUserSource = new ReplaySubject<User>(1);
   public currentUser$ = this.currentUserSource.asObservable();
 
   baseUrl = environment.apiURL + 'api/account/'
   constructor(private http: HttpClient) { }
 
-  public login(model: any): Observable<void> {
+  public login(model: any): Observable<void>
+  {
     return this.http.post<User>(this.baseUrl + 'login', model).pipe(
       take(1),
-      map((response: User) => {
+      map((response: User) =>
+      {
         const user = response;
-        if (user) {
+        if (user)
+        {
           this.setCurrentUser(user)
         }
       })
     );
   }
 
-  getUser(): Observable<UserUpdate> {
+  getUser(): Observable<UserUpdate>
+  {
     return this.http.get<UserUpdate>(this.baseUrl + 'getUser').pipe(take(1));
   }
 
-  updateUser(model: UserUpdate): Observable<void> {
+  updateUser(model: UserUpdate): Observable<void>
+  {
     return this.http.put<UserUpdate>(this.baseUrl + 'updateUser', model).pipe(
       take(1),
-      map((user: UserUpdate) => {
+      map((user: UserUpdate) =>
+      {
           this.setCurrentUser(user);
         }
       )
     )
   }
 
-  public register(model: any): Observable<void> {
+  public register(model: any): Observable<void>
+  {
     return this.http.post<User>(this.baseUrl + 'register', model).pipe(
       take(1),
-      map((response: User) => {
+      map((response: User) =>
+      {
         const user = response;
-        if (user) {
+        if (user)
+        {
           this.setCurrentUser(user)
         }
       })
     );
   }
 
-  logout(): void {
+  logout(): void
+  {
     localStorage.removeItem('user');
     this.currentUserSource.next(null);
     this.currentUserSource.complete();
   }
 
-  public setCurrentUser(user: User): void {
+  public setCurrentUser(user: User): void
+  {
     localStorage.setItem('user', JSON.stringify(user));
     this.currentUserSource.next(user);
   }

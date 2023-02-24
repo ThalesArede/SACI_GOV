@@ -6,7 +6,6 @@ using Microsoft.EntityFrameworkCore;
 
 namespace SaciGov.Persistence.Models
 {
-
     public class PageList<T> : List<T>
     {
         public int CurrentPage { get; set; }
@@ -26,8 +25,7 @@ namespace SaciGov.Persistence.Models
         }
 
         public static async Task<PageList<T>> CreateAsync(
-            IQueryable<T> source, int pageNumber, int pageSize
-        )
+            IQueryable<T> source, int pageNumber, int pageSize)
         {
             var count = await source.CountAsync();
             var items = await source.Skip((pageNumber - 1) * pageSize)

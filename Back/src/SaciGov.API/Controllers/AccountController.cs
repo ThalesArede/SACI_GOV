@@ -8,6 +8,7 @@ using SaciGov.Application.Contratos;
 using SaciGov.Application.Dtos;
 using System.Security.Claims;
 using SaciGov.API.Extensions;
+using SaciGov.API.Helpers;
 
 namespace SaciGov.API.Controllers
 {
@@ -18,12 +19,16 @@ namespace SaciGov.API.Controllers
     {
         private readonly IAccountService _accountService;
         private readonly ITokenService _tokenService;
+        private readonly IUtil _util;
+        private readonly string _destino = "Perfil";
 
         public AccountController(IAccountService accountService,    
-                                 ITokenService tokenService)
+                                 ITokenService tokenService,
+                                 IUtil util)
         {
             _accountService = accountService;
             _tokenService = tokenService;
+            _util = util;
         }
 
         [HttpGet("GetUser")]
@@ -33,8 +38,10 @@ namespace SaciGov.API.Controllers
             {
                 var userName = User.GetUserName();
                 var user = await _accountService.GetUserByUserNameAsync(userName);
+                
                 return Ok(user);
             }
+            
             catch (Exception ex)
             {
             return this.StatusCode(StatusCodes.Status500InternalServerError,
@@ -53,6 +60,7 @@ namespace SaciGov.API.Controllers
 
                 var user = await _accountService.CreateAccountAsync(userDto);
                 if (user != null )
+                    
                     return Ok(new {
                         userName = user.UserName,
                         PrimeiroNome = user.PrimeiroNome,
@@ -79,7 +87,6 @@ namespace SaciGov.API.Controllers
 
                 var result = await _accountService.CheckUserPasswordAsync(user, userLogin.Password);
                 if (!result.Succeeded) return Unauthorized();
-
                 return Ok (new
                 {
                     userName = user.UserName,
@@ -119,5 +126,30 @@ namespace SaciGov.API.Controllers
                 $"Erro ao tentar atualizar usuário. Erro: {ex.Message}");
             }
         }
+
+        [HttpPost("upload-image")]
+    public async Task<IActionResult> UploadImage()
+    {
+        try
+        {
+            var user = await _accountService.GetUserByUserNameAsync(User.GetUserName());
+            if (user == null) return NoContent();
+            
+            var file = Request.Form.Files[0];
+            if (file.Length > 0) 
+            {
+                _util.DeleteImage(user.ImagemURL, _destino);
+                user.ImagemURL = await _util.SaveImage(file, _destino);
+            }
+            
+            var userRetorno = await _accountService.UpdateAccount(user);
+            return Ok(userRetorno);
+        }
+        catch (Exception ex)
+        {
+            return this.StatusCode(StatusCodes.Status500InternalServerError,
+            $"Erro ao tentar realizar upload de foto do usuário. Erro: {ex.Message}");
+        }
+    }
     }
 }

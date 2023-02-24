@@ -5,13 +5,15 @@ import { ToastrService } from 'ngx-toastr';
 @Injectable({
   providedIn: 'root'
 })
-export class AuthGuard implements CanActivate {
+export class AuthGuard implements CanActivate
+{
   constructor(
     private router: Router,
     private toaster: ToastrService
   ) {}
 
-  canActivate(): boolean {
+  canActivate(): boolean
+  {
     if (localStorage.getItem('user') !== null)
       return true;
 

@@ -7,9 +7,10 @@ using SaciGov.Domain;
 using SaciGov.Persistence.Contratos;
 using SaciGov.Persistence.Models;
 
-namespace SaciGov.Application { 
-
-    public class EventoService : IEventoService {
+namespace SaciGov.Application 
+{ 
+    public class EventoService : IEventoService 
+    {
         private readonly IGeralPersist _geralPersist;
         private readonly IEventoPersist _eventoPersist;
         private readonly IMapper _mapper;
@@ -23,9 +24,11 @@ namespace SaciGov.Application {
                 _mapper = mapper;
         }
 
-    public async Task<EventoDto> AddEventos(int userId, EventoDto model) {
+    public async Task<EventoDto> AddEventos(int userId, EventoDto model) 
+    {
             
-        try {
+        try 
+        {
             var evento = _mapper.Map<Evento>(model);
 
             evento.UserId = userId;
@@ -40,14 +43,17 @@ namespace SaciGov.Application {
             }
             return null;
             }
-            catch (Exception ex) {
+            catch (Exception ex) 
+            {
                 throw new Exception(ex.Message); // Lançando mensagem de erro
             }
         }
 
-    public async Task<EventoDto> UpdateEvento(int userId, int eventoId, EventoDto model) {
+    public async Task<EventoDto> UpdateEvento(int userId, int eventoId, EventoDto model) 
+    {
             
-        try {
+        try 
+        {
             var evento = await _eventoPersist.GetEventoByIdAsync(userId, eventoId, false);
 
             if (evento == null) return null;
@@ -58,28 +64,33 @@ namespace SaciGov.Application {
             _mapper.Map(model, evento);
              _geralPersist.Update<Evento>(evento);
 
-            if(await _geralPersist.SaveChangesAsync()) {
-
+            if(await _geralPersist.SaveChangesAsync()) 
+            {
                 var eventoRetorno = await _eventoPersist.GetEventoByIdAsync(userId, evento.Id, false);
-
                 return _mapper.Map<EventoDto>(eventoRetorno);
-                }
-            return null;
             }
-            catch (Exception ex) {
+
+            return null;
+
+            }
+            catch (Exception ex) 
+            {
                 throw new Exception(ex.Message); // Lançando mensagem de erro;
             }
         }
 
-    public async Task<bool> DeleteEvento(int userId, int eventoId) {
+    public async Task<bool> DeleteEvento(int userId, int eventoId) 
+    {
             
-        try {
+        try 
+        {
             var evento = await _eventoPersist.GetEventoByIdAsync(userId, eventoId, false);
 
             if (evento == null) throw new Exception("Evento para delete não encontrado!");
-
             _geralPersist.Delete<Evento>(evento);
+
             return await _geralPersist.SaveChangesAsync();
+
             }
             catch (Exception ex) { // As exceções fornecem uma maneira de transferir o controle de uma parte de um programa para outra
                 throw new Exception(ex.Message); // Lançando mensagem de erro;
@@ -102,13 +113,15 @@ namespace SaciGov.Application {
 
             return resultado;
         }
-        catch (Exception ex) {
+        catch (Exception ex) 
+        {
             throw new Exception(ex.Message);
         }
     }
-    public async Task<EventoDto> GetEventoByIdAsync(int userId, int eventoId, bool includePalestrantes = false) {
-            
-        try {
+    public async Task<EventoDto> GetEventoByIdAsync(int userId, int eventoId, bool includePalestrantes = false) 
+    {        
+        try 
+        {
             var evento = await _eventoPersist.GetEventoByIdAsync(userId, eventoId, includePalestrantes);
                 
             if (evento == null) return null;
@@ -117,7 +130,8 @@ namespace SaciGov.Application {
 
             return resultado;
             }
-            catch (Exception ex) { 
+            catch (Exception ex) 
+            { 
                 throw new Exception(ex.Message);
             }
         }

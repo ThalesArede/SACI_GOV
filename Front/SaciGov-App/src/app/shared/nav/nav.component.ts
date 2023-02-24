@@ -3,12 +3,14 @@ import { Component, OnInit } from '@angular/core';
 import { AccountService } from '@app/services/account.service';
 
 
-@Component({
+@Component(
+  {
   selector: 'app-nav',
   templateUrl: './nav.component.html',
   styleUrls: ['./nav.component.scss'],
 })
-export class NavComponent implements OnInit {
+export class NavComponent implements OnInit
+{
   isCollapsed = true;
 
   constructor(
@@ -18,12 +20,14 @@ export class NavComponent implements OnInit {
 
   ngOnInit(): void {}
 
-  logout(): void {
+  logout(): void
+  {
     this.accountService.logout();
     this.router.navigateByUrl('/user/login');
   }
 
-  showMenu(): boolean {
+  showMenu(): boolean
+  {
     return this.router.url !== '/user/login';
   }
 }

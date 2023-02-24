@@ -14,7 +14,6 @@ namespace SaciGov.Persistence
         public LotePersist(SaciGovContext context)
         {
             _context = context;
-
         }
 
         public async Task<Lote> GetLoteByIdsAsync(int eventoId, int id)
@@ -23,7 +22,7 @@ namespace SaciGov.Persistence
 
             query = query.AsNoTracking()
                          .Where(lote => lote.EventoId == eventoId 
-                                     && lote.Id == id); // Erro na aula 158.
+                                    && lote.Id == id); 
 
             return await query.FirstOrDefaultAsync();
         }
@@ -33,7 +32,7 @@ namespace SaciGov.Persistence
             IQueryable<Lote> query = _context.Lotes;
 
             query = query.AsNoTracking()
-                         .Where(lote => lote.EventoId == eventoId); // Erro na aula 158.
+                         .Where(lote => lote.EventoId == eventoId);
 
             return await query.ToArrayAsync();
         }

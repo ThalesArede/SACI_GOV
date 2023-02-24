@@ -9,7 +9,7 @@ namespace SaciGov.Domain
         public string MiniCurriculo { get; set; } // Informações do consultor
         public int UserId { get; set; }
         public User User { get; set; }
-        public IEnumerable<RedeSocial> RedesSociais { get; set; } // Redes sociais não sei será necessário
+        public IEnumerable<RedeSocial> RedesSociais { get; set; }
         public IEnumerable<PalestranteEvento> PalestrantesEventos { get; set; }
     }
 }
